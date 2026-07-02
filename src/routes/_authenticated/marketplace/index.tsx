@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import { AlertTriangle, Filter, Plus, Search, ShoppingCart, Star } from "lucide-react";
+import { AlertTriangle, Filter, LayoutList, Plus, Search, ShoppingCart, Star } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import {
@@ -16,6 +16,7 @@ import { useCart } from "@/lib/cart-context";
 import { useAuth } from "@/lib/auth-context";
 import { ListingCard } from "@/components/marketplace/ListingCard";
 import { PostListingModal } from "@/components/marketplace/PostListingModal";
+import { ManageListingsModal } from "@/components/marketplace/ManageListingsModal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
@@ -36,6 +37,7 @@ function MarketplacePage() {
   const [deliveryOnly, setDeliveryOnly] = useState(false);
   const [showFilters, setShowFilters] = useState(false);
   const [postOpen, setPostOpen] = useState(false);
+  const [manageOpen, setManageOpen] = useState(false);
   const { count, open } = useCart();
 
   function requireAuth(action: () => void) {
@@ -121,6 +123,17 @@ function MarketplacePage() {
               </span>
             )}
           </Button>
+          {session && (
+            <Button
+              variant="outline"
+              size="sm"
+              className="gap-2"
+              onClick={() => setManageOpen(true)}
+            >
+              <LayoutList className="h-4 w-4" />
+              My Listings
+            </Button>
+          )}
           <Button
             variant="secondary"
             size="sm"
@@ -310,6 +323,7 @@ function MarketplacePage() {
       </div>
 
       {session && <PostListingModal open={postOpen} onClose={() => setPostOpen(false)} />}
+      {session && <ManageListingsModal open={manageOpen} onClose={() => setManageOpen(false)} />}
     </section>
   );
 }

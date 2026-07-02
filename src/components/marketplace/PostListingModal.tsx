@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Loader2 } from "lucide-react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -18,7 +18,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
-import { CATEGORIES, PROVINCES, type ListingCategory } from "@/lib/marketplace-data";
+import { CATEGORIES, PROVINCES, type ListingCategory, type ListingRow } from "@/lib/marketplace-data";
 
 const schema = z.object({
   title: z.string().trim().min(3, "Title is too short").max(120),
@@ -32,50 +32,84 @@ const schema = z.object({
   delivery_available: z.boolean(),
 });
 
+const BLANK = {
+  title: "",
+  category: "produce" as ListingCategory,
+  description: "",
+  price: "",
+  quantity: "",
+  unit: "kg",
+  location: "",
+  province: "Harare",
+  delivery_available: false,
+};
+
 export function PostListingModal({
   open,
   onClose,
+  listing,
 }: {
   open: boolean;
   onClose: () => void;
+  /** When provided the modal is in edit mode — form is pre-filled and saves via UPDATE */
+  listing?: ListingRow | null;
 }) {
+  const isEdit = !!listing;
   const { user } = useAuth();
   const qc = useQueryClient();
 
-  const [form, setForm] = useState({
-    title: "",
-    category: "produce" as ListingCategory,
-    description: "",
-    price: "",
-    quantity: "",
-    unit: "kg",
-    location: "",
-    province: "Harare",
-    delivery_available: false,
-  });
+  const [form, setForm] = useState(BLANK);
+
+  // Pre-fill when switching into edit mode
+  useEffect(() => {
+    if (listing) {
+      setForm({
+        title: listing.title ?? "",
+        category: (listing.category as ListingCategory) ?? "produce",
+        description: listing.description ?? "",
+        price: String(listing.price ?? ""),
+        quantity: String(listing.quantity ?? ""),
+        unit: listing.unit ?? "kg",
+        location: listing.location ?? "",
+        province: listing.province ?? "Harare",
+        delivery_available: listing.delivery_available ?? false,
+      });
+    } else {
+      setForm(BLANK);
+    }
+  }, [listing, open]);
 
   const mut = useMutation({
     mutationFn: async () => {
-      if (!user) throw new Error("You must be signed in to post a listing.");
+      if (!user) throw new Error("You must be signed in.");
       const parsed = schema.parse({
         ...form,
         price: Number(form.price),
         quantity: Number(form.quantity),
       });
-      const { error } = await supabase.from("listings").insert({
-        ...parsed,
-        farmer_id: user.id,
-      });
-      if (error) throw error;
+      if (isEdit) {
+        const { error } = await supabase
+          .from("listings")
+          .update(parsed)
+          .eq("id", listing!.id);
+        if (error) throw error;
+      } else {
+        const { error } = await supabase.from("listings").insert({
+          ...parsed,
+          farmer_id: user.id,
+        });
+        if (error) throw error;
+      }
     },
     onSuccess: () => {
-      toast.success("Listing posted");
+      toast.success(isEdit ? "Listing updated" : "Listing posted");
       qc.invalidateQueries({ queryKey: ["listings"] });
+      qc.invalidateQueries({ queryKey: ["my-listings"] });
       onClose();
-      setForm((f) => ({ ...f, title: "", description: "", price: "", quantity: "" }));
+      if (!isEdit) setForm(BLANK);
     },
     onError: (e: unknown) => {
-      const msg = e instanceof Error ? e.message : "Failed to post listing";
+      const msg = e instanceof Error ? e.message : "Failed to save listing";
       toast.error(msg);
     },
   });
@@ -100,9 +134,9 @@ export function PostListingModal({
           >
             <div className="flex items-center justify-between border-b border-white/5 px-5 py-4">
               <div>
-                <h3 className="font-display text-xl">Post a Listing</h3>
+                <h3 className="font-display text-xl">{isEdit ? "Edit Listing" : "Post a Listing"}</h3>
                 <p className="text-xs text-muted-foreground">
-                  Reach buyers across Zimbabwe in seconds.
+                  {isEdit ? "Update the details below and save." : "Reach buyers across Zimbabwe in seconds."}
                 </p>
               </div>
               <button
@@ -267,7 +301,7 @@ export function PostListingModal({
                   disabled={mut.isPending}
                 >
                   {mut.isPending && <Loader2 className="h-4 w-4 animate-spin" />}
-                  Publish Listing
+                  {isEdit ? "Save Changes" : "Publish Listing"}
                 </Button>
               </div>
             </form>
