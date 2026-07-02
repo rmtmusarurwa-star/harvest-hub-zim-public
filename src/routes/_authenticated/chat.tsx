@@ -261,6 +261,21 @@ function ChatPage() {
     navigate({ to: "/chat", search: { c: id } });
   }
 
+  async function deleteConversation(convo: ConversationWithMeta) {
+    const patch =
+      user!.id === convo.buyer_id
+        ? { deleted_for_buyer: true }
+        : { deleted_for_farmer: true };
+    const { error } = await (db.from("conversations").update(patch) as any).eq("id", convo.id);
+    if (error) { toast.error(error.message); return; }
+    toast.success("Conversation deleted");
+    qc.invalidateQueries({ queryKey: ["conversations"] });
+    if (activeId === convo.id) {
+      setActiveId(null);
+      navigate({ to: "/chat", search: {} });
+    }
+  }
+
   const [newChatOpen, setNewChatOpen] = useState(false);
 
   return (
@@ -319,6 +334,7 @@ function ChatPage() {
                   convo={c}
                   active={c.id === activeId}
                   onClick={() => openConvo(c.id)}
+                  onDelete={() => deleteConversation(c)}
                 />
               ))}
             </div>
@@ -359,10 +375,12 @@ function ConversationRow({
   convo,
   active,
   onClick,
+  onDelete,
 }: {
   convo: ConversationWithMeta;
   active: boolean;
   onClick: () => void;
+  onDelete: () => void;
 }) {
   const title = convo.listing?.title ?? "Listing";
   const name = convo.counterpart?.full_name?.trim() || "Harvest Hub Member";
@@ -376,37 +394,125 @@ function ConversationRow({
       ? "🎤 Voice note"
       : lm.content
     : "No messages yet";
+
+  // Swipe-to-delete (touch devices)
+  const DELETE_W = 72;
+  const rowRef = useRef<HTMLButtonElement>(null);
+  const startXRef = useRef(0);
+  const currentXRef = useRef(0); // tracks committed translateX
+  const revealedRef = useRef(false);
+
+  function applyX(x: number, animate = false) {
+    const el = rowRef.current;
+    if (!el) return;
+    el.style.transition = animate ? "transform 0.2s ease" : "none";
+    el.style.transform = `translateX(${x}px)`;
+    currentXRef.current = x;
+  }
+
+  function onTouchStart(e: React.TouchEvent) {
+    startXRef.current = e.touches[0].clientX;
+    applyX(currentXRef.current, false); // disable transition for drag
+  }
+
+  function onTouchMove(e: React.TouchEvent) {
+    const dx = e.touches[0].clientX - startXRef.current;
+    const base = revealedRef.current ? -DELETE_W : 0;
+    const next = Math.max(-DELETE_W, Math.min(0, base + dx));
+    applyX(next, false);
+  }
+
+  function onTouchEnd() {
+    const x = currentXRef.current;
+    if (x < -DELETE_W / 2) {
+      applyX(-DELETE_W, true);
+      revealedRef.current = true;
+    } else {
+      applyX(0, true);
+      revealedRef.current = false;
+    }
+  }
+
+  function handleRowClick() {
+    if (revealedRef.current) {
+      applyX(0, true);
+      revealedRef.current = false;
+      return;
+    }
+    onClick();
+  }
+
+  function handleDeleteClick(e: React.MouseEvent) {
+    e.stopPropagation();
+    applyX(0, true);
+    revealedRef.current = false;
+    onDelete();
+  }
+
   return (
-    <button
-      onClick={onClick}
-      className={cn(
-        "flex w-full items-start gap-3 border-b border-white/5 px-4 py-3 text-left transition",
-        active ? "bg-secondary/10" : "hover:bg-white/[0.03]"
-      )}
-    >
-      <div className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-primary text-secondary font-display text-sm ring-1 ring-secondary/30">
-        {initials(name)}
+    <div className="group relative overflow-hidden border-b border-white/5">
+      {/* Red delete panel — revealed by swipe or shown on desktop hover */}
+      <div
+        className="absolute inset-y-0 right-0 flex flex-col items-center justify-center gap-0.5 bg-rose-600 text-white"
+        style={{ width: DELETE_W }}
+      >
+        <button
+          onClick={handleDeleteClick}
+          className="flex h-full w-full flex-col items-center justify-center gap-1 text-[11px]"
+          aria-label="Delete chat"
+        >
+          <Trash2 className="h-4 w-4" />
+          Delete
+        </button>
       </div>
-      <div className="min-w-0 flex-1">
-        <div className="flex items-center justify-between gap-2">
-          <span className="truncate text-sm text-foreground">{name}</span>
-          <span className="shrink-0 text-[10px] text-muted-foreground">
-            {formatTime(convo.last_message_at)}
-          </span>
+
+      {/* Sliding row */}
+      <button
+        ref={rowRef}
+        onClick={handleRowClick}
+        onTouchStart={onTouchStart}
+        onTouchMove={onTouchMove}
+        onTouchEnd={onTouchEnd}
+        className={cn(
+          "relative flex w-full items-start gap-3 px-4 py-3 text-left",
+          // Desktop bg — needs to cover the red panel behind it
+          "bg-[hsl(var(--background))]",
+          active ? "bg-secondary/10" : "hover:bg-white/[0.03]"
+        )}
+      >
+        <div className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-primary text-secondary font-display text-sm ring-1 ring-secondary/30">
+          {initials(name)}
         </div>
-        <div className="truncate text-[11px] uppercase tracking-wide text-secondary/80">
-          {title}
-        </div>
-        <div className="flex items-center justify-between gap-2">
-          <p className="truncate text-xs text-muted-foreground">{preview}</p>
-          {convo.unread_count > 0 && (
-            <span className="grid h-4 min-w-4 place-items-center rounded-full bg-accent px-1 text-[10px] font-medium text-background">
-              {convo.unread_count}
+        <div className="min-w-0 flex-1">
+          <div className="flex items-center justify-between gap-2">
+            <span className="truncate text-sm text-foreground">{name}</span>
+            <span className="shrink-0 text-[10px] text-muted-foreground">
+              {formatTime(convo.last_message_at)}
             </span>
-          )}
+          </div>
+          <div className="truncate text-[11px] uppercase tracking-wide text-secondary/80">
+            {title}
+          </div>
+          <div className="flex items-center justify-between gap-2">
+            <p className="truncate text-xs text-muted-foreground">{preview}</p>
+            {convo.unread_count > 0 && (
+              <span className="grid h-4 min-w-4 place-items-center rounded-full bg-accent px-1 text-[10px] font-medium text-background">
+                {convo.unread_count}
+              </span>
+            )}
+          </div>
         </div>
-      </div>
-    </button>
+
+        {/* Desktop-only hover trash icon */}
+        <button
+          onClick={handleDeleteClick}
+          aria-label="Delete chat"
+          className="ml-1 hidden shrink-0 self-center rounded-md p-1 text-muted-foreground opacity-0 transition hover:bg-rose-500/15 hover:text-rose-400 group-hover:opacity-100 lg:grid lg:place-items-center"
+        >
+          <Trash2 className="h-3.5 w-3.5" />
+        </button>
+      </button>
+    </div>
   );
 }
 
