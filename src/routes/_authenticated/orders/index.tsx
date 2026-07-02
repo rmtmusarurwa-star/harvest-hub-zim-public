@@ -120,6 +120,7 @@ function OrdersPage() {
           <OrderList
             orders={sales}
             isLoading={isLoading}
+            isSale
             emptyMsg="No incoming orders yet."
             emptyAction={
               <Link
@@ -139,11 +140,13 @@ function OrdersPage() {
 function OrderList({
   orders,
   isLoading,
+  isSale,
   emptyMsg,
   emptyAction,
 }: {
   orders: ExtendedOrderRow[];
   isLoading: boolean;
+  isSale?: boolean;
   emptyMsg: string;
   emptyAction?: React.ReactNode;
 }) {
@@ -214,7 +217,9 @@ function OrderList({
                   {order.quantity} × {order.unit}
                 </span>
                 <span className="font-mono text-xs font-medium text-secondary">
-                  ${Number(order.total_amount).toFixed(2)}
+                  {isSale
+                    ? `$${Number((order as ExtendedOrderRow & { subtotal?: number | null }).subtotal ?? Number(order.total_amount) / 1.02).toFixed(2)} received`
+                    : `$${Number(order.total_amount).toFixed(2)}`}
                 </span>
                 <span className="ml-auto text-[11px] text-muted-foreground/60">
                   {new Date(order.created_at).toLocaleDateString("en-GB", {

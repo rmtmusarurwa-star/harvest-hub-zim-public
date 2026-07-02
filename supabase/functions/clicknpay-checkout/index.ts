@@ -36,7 +36,7 @@ const PROCESSING_FEES: Record<string, { rate: number; fixed: number }> = {
   telecash: { rate: 0.025, fixed: 0 },
   card: { rate: 0.035, fixed: 0.5 },
   vpayments: { rate: 0.01, fixed: 0.5 },
-  zipit: { rate: 0, fixed: 0 },
+  zipit: { rate: 0, fixed: 0.5 },
   cash_on_delivery: { rate: 0, fixed: 0 },
 };
 

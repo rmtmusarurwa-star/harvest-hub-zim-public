@@ -12,7 +12,7 @@ const PROCESSING_FEES: Record<string, FeeConfig> = {
   telecash: { label: "Telecash processing", rate: 0.025, fixed: 0 },
   card: { label: "Card processing", rate: 0.035, fixed: 0.5 },
   vpayments: { label: "VPayments processing", rate: 0.01, fixed: 0.5 },
-  zipit: { label: "ZIPIT processing", rate: 0, fixed: 0 },
+  zipit: { label: "ZIPIT bank fee", rate: 0, fixed: 0.5 },
   cash_on_delivery: { label: "Cash on delivery", rate: 0, fixed: 0 },
 };
 
