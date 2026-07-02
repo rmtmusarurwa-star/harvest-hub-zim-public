@@ -38,6 +38,7 @@ import {
 import { CinematicBackground } from "@/components/landing/CinematicBackground";
 import { ZimbabweHeatmap } from "@/components/landing/ZimbabweHeatmap";
 import { TestimonialCarousel } from "@/components/landing/TestimonialCarousel";
+import { GuestAiChat } from "@/components/brand/GuestAiChat";
 
 export const Route = createFileRoute("/_authenticated/")({
   component: IndexPage,
@@ -833,6 +834,7 @@ function LandingPage() {
         </div>
       </footer>
       </div>
+      <GuestAiChat />
     </div>
   );
 }
