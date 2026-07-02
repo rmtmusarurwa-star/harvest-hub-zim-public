@@ -412,11 +412,23 @@ function UsersTab() {
   }
 
   async function deleteUser(u: ProfileRow) {
-    if (!confirm(`Delete ${u.full_name}? This removes their profile.`)) return;
-    const { error } = await supabase.from("profiles").delete().eq("id", u.id);
-    if (error) return toast.error(error.message);
+    if (!confirm(`Permanently delete ${u.full_name}? This removes their account and profile.`)) return;
+    const { data: { session } } = await supabase.auth.getSession();
+    const res = await fetch(
+      `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/admin-delete-user`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${session?.access_token}`,
+        },
+        body: JSON.stringify({ userId: u.id }),
+      },
+    );
+    const result = await res.json();
+    if (!res.ok) return toast.error(result.error ?? "Failed to delete user");
     await logAction("delete_user", "profile", u.id, u.full_name);
-    toast.success("User deleted");
+    toast.success("User permanently deleted");
     load();
   }
 

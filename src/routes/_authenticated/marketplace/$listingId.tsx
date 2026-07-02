@@ -3,6 +3,7 @@ import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-ro
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { useAuth } from "@/lib/auth-context";
+import { useIsAdmin } from "@/lib/use-is-admin";
 import { motion } from "framer-motion";
 import {
   ArrowLeft,
@@ -45,6 +46,7 @@ function ListingDetailPage() {
   const { listingId } = Route.useParams();
   const { add, open } = useCart();
   const { session } = useAuth();
+  const { isAdmin } = useIsAdmin();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const [qty, setQty] = useState(1);
@@ -344,10 +346,12 @@ function ListingDetailPage() {
         </p>
       </div>
 
-      {/* Owner controls — only visible to the farmer who posted this listing */}
-      {isOwner && (
+      {/* Owner / admin controls */}
+      {(isOwner || isAdmin) && (
         <div className="glass rounded-2xl border border-red-500/10 p-5">
-          <h3 className="font-display text-base text-foreground/80 mb-3">Manage your listing</h3>
+          <h3 className="font-display text-base text-foreground/80 mb-3">
+            {isAdmin && !isOwner ? "Admin — manage listing" : "Manage your listing"}
+          </h3>
           {!confirmDelete ? (
             <Button
               variant="outline"
