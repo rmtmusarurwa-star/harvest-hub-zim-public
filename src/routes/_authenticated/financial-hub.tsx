@@ -811,7 +811,10 @@ function SettlementLedger({
   counterpartNames: Record<string, string>;
   isFarmer: boolean;
 }) {
-  const visible = orders.slice(0, 8);
+  const [showAll, setShowAll] = useState(false);
+  const PAGE = 8;
+  const visible = showAll ? orders : orders.slice(0, PAGE);
+  const hasMore = orders.length > PAGE;
 
   return (
     <div className="glass space-y-4 rounded-2xl border border-white/5 p-5">
@@ -880,6 +883,15 @@ function SettlementLedger({
               })}
             </tbody>
           </table>
+          {hasMore && (
+            <button
+              type="button"
+              onClick={() => setShowAll((p) => !p)}
+              className="mt-3 w-full rounded-xl border border-white/10 py-2 text-xs text-muted-foreground transition hover:border-secondary/30 hover:text-secondary"
+            >
+              {showAll ? `Show less` : `Show all ${orders.length} entries`}
+            </button>
+          )}
         </div>
       )}
     </div>

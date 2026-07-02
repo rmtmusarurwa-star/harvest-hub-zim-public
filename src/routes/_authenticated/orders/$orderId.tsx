@@ -153,10 +153,30 @@ function MoneyMovementTimeline({
   isBuyer: boolean;
 }) {
   const paymentStatus = order.payment_status;
-  const isPaid = paymentStatus === "paid" || paymentStatus === "confirmed";
+  const isPaid = paymentStatus === "paid";
   const isAwaitingProof = paymentStatus === "awaiting_confirmation";
   const isCod = order.payment_method === "cash_on_delivery";
-  const sellerStatus = isPaid ? "Ready for admin settlement" : "Waiting for buyer payment";
+
+  // Fetch payout obligation so we can reflect actual disbursement status
+  const { data: obligation } = useQuery({
+    queryKey: ["payout-obligation", order.id],
+    enabled: isPaid,
+    queryFn: async () => {
+      const { data } = await (supabase as any)
+        .from("payout_obligations")
+        .select("status, disbursed_at")
+        .eq("order_id", order.id)
+        .maybeSingle();
+      return data as { status: string; disbursed_at: string | null } | null;
+    },
+  });
+
+  const payoutDisbursed = obligation?.status === "disbursed";
+  const sellerStatus = payoutDisbursed
+    ? `Paid out${obligation?.disbursed_at ? " on " + new Date(obligation.disbursed_at).toLocaleDateString("en-GB") : ""}`
+    : isPaid
+      ? "Ready for admin settlement"
+      : "Waiting for buyer payment";
 
   const steps = [
     {
@@ -190,8 +210,8 @@ function MoneyMovementTimeline({
     {
       label: "Seller payout",
       detail: `${sellerStatus}: $${split.subtotal.toFixed(2)}`,
-      done: false,
-      active: isPaid,
+      done: payoutDisbursed,
+      active: isPaid && !payoutDisbursed,
     },
   ];
 

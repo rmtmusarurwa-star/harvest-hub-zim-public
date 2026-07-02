@@ -785,10 +785,12 @@ function ChatThread({
     sendText.mutate(v);
   }
 
-  function sendQuickTrustPrompt(kind: "proof" | "location" | "checkout") {
+  function sendQuickTrustPrompt(kind: "proof" | "proof-farmer" | "location" | "checkout") {
     const copy = {
       proof:
         "Before we proceed, please send a clear photo or proof of the produce/livestock, plus quantity and harvest/availability date.",
+      "proof-farmer":
+        "I can send you photos of the produce and confirmation of quantity and availability. Just let me know what you need.",
       location:
         "Please confirm the pickup/delivery location and preferred collection time so transport can be arranged properly.",
       checkout:
@@ -856,13 +858,26 @@ function ChatThread({
       <div className="border-b border-white/5 bg-secondary/[0.04] px-4 py-3">
         <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
           <span className="font-medium text-foreground">Trade-safe prompts</span>
-          <button
-            type="button"
-            onClick={() => sendQuickTrustPrompt("proof")}
-            className="rounded-full border border-white/10 px-3 py-1 transition hover:border-secondary/40 hover:text-secondary"
-          >
-            Ask for proof
-          </button>
+          {/* Buyer: ask farmer to prove their produce */}
+          {!isFarmer && (
+            <button
+              type="button"
+              onClick={() => sendQuickTrustPrompt("proof")}
+              className="rounded-full border border-white/10 px-3 py-1 transition hover:border-secondary/40 hover:text-secondary"
+            >
+              Ask for proof
+            </button>
+          )}
+          {/* Farmer: proactively offer to share proof */}
+          {isFarmer && (
+            <button
+              type="button"
+              onClick={() => sendQuickTrustPrompt("proof-farmer")}
+              className="rounded-full border border-white/10 px-3 py-1 transition hover:border-secondary/40 hover:text-secondary"
+            >
+              Offer proof
+            </button>
+          )}
           <button
             type="button"
             onClick={() => sendQuickTrustPrompt("location")}
