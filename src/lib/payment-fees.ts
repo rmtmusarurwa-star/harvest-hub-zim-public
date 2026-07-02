@@ -6,12 +6,14 @@ type FeeConfig = {
   fixed: number;
 };
 
+// ClicknPay charges HH 4% on all gateway transactions.
+// We pass 3% to the buyer; HH absorbs the remaining 1%.
 const PROCESSING_FEES: Record<string, FeeConfig> = {
-  ecocash: { label: "EcoCash processing", rate: 0.025, fixed: 0 },
-  onemoney: { label: "OneMoney processing", rate: 0.025, fixed: 0 },
-  telecash: { label: "Telecash processing", rate: 0.025, fixed: 0 },
-  card: { label: "Card processing", rate: 0.035, fixed: 0.5 },
-  vpayments: { label: "VPayments processing", rate: 0.01, fixed: 0.5 },
+  ecocash: { label: "EcoCash processing", rate: 0.03, fixed: 0 },
+  onemoney: { label: "OneMoney processing", rate: 0.03, fixed: 0 },
+  telecash: { label: "Telecash processing", rate: 0.03, fixed: 0 },
+  card: { label: "Card processing", rate: 0.03, fixed: 0 },
+  vpayments: { label: "VPayments processing", rate: 0.03, fixed: 0 },
   zipit: { label: "ZIPIT bank fee", rate: 0, fixed: 0.5 },
   cash_on_delivery: { label: "Cash on delivery", rate: 0, fixed: 0 },
 };
@@ -41,8 +43,12 @@ export function calculateBuyerCharges(subtotal: number, paymentMethod?: string |
 }
 
 export function splitExistingBuyerTotal(total: number, subtotal: number) {
-  const platformFee = roundMoney(subtotal * PLATFORM_FEE_RATE);
-  const processingFee = Math.max(0, roundMoney(total - subtotal - platformFee));
+  // Derive fees from what was *actually* retained (total - subtotal),
+  // not from a re-computed 2% of subtotal.  This correctly shows $0
+  // for old orders where total_amount === subtotal (no fee was charged).
+  const actualRetained = roundMoney(total - subtotal);
+  const platformFee = Math.min(actualRetained, roundMoney(subtotal * PLATFORM_FEE_RATE));
+  const processingFee = Math.max(0, roundMoney(actualRetained - platformFee));
   return {
     subtotal: roundMoney(subtotal),
     platformFee,

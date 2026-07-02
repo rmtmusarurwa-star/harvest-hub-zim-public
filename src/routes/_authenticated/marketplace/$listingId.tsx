@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { useAuth } from "@/lib/auth-context";
 import { motion } from "framer-motion";
@@ -13,6 +13,7 @@ import {
   ShieldCheck,
   ShoppingCart,
   Star,
+  Trash2,
   Truck,
   Users,
 } from "lucide-react";
@@ -45,8 +46,23 @@ function ListingDetailPage() {
   const { add, open } = useCart();
   const { session } = useAuth();
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const [qty, setQty] = useState(1);
   const [delivery, setDelivery] = useState<"pickup" | "delivery">("pickup");
+  const [confirmDelete, setConfirmDelete] = useState(false);
+
+  const deleteMutation = useMutation({
+    mutationFn: async () => {
+      const { error } = await supabase.from("listings").delete().eq("id", listingId);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["listings"] });
+      toast.success("Listing removed");
+      navigate({ to: "/marketplace" });
+    },
+    onError: (err: Error) => toast.error(err.message),
+  });
 
   function requireAuth(action: () => void) {
     if (!session) {
@@ -116,6 +132,7 @@ function ListingDetailPage() {
     throw notFound();
   }
 
+  const isOwner = !!session && session.user.id === listing.farmer_id;
   const price = Number(listing.price);
   const { step, min, isDecimal } = unitStep(listing.unit);
   const fresh = freshnessLabel(listing.created_at);
@@ -326,6 +343,41 @@ function ListingDetailPage() {
           {listing.description || "No additional description provided."}
         </p>
       </div>
+
+      {/* Owner controls — only visible to the farmer who posted this listing */}
+      {isOwner && (
+        <div className="glass rounded-2xl border border-red-500/10 p-5">
+          <h3 className="font-display text-base text-foreground/80 mb-3">Manage your listing</h3>
+          {!confirmDelete ? (
+            <Button
+              variant="outline"
+              className="border-red-500/30 text-red-400 hover:bg-red-500/10 hover:text-red-300"
+              onClick={() => setConfirmDelete(true)}
+            >
+              <Trash2 className="h-4 w-4 mr-2" /> Remove listing
+            </Button>
+          ) : (
+            <div className="flex items-center gap-3">
+              <span className="text-sm text-muted-foreground">Remove this listing permanently?</span>
+              <Button
+                variant="destructive"
+                size="sm"
+                disabled={deleteMutation.isPending}
+                onClick={() => deleteMutation.mutate()}
+              >
+                {deleteMutation.isPending ? "Removing…" : "Yes, remove"}
+              </Button>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setConfirmDelete(false)}
+              >
+                Cancel
+              </Button>
+            </div>
+          )}
+        </div>
+      )}
 
       {reviews.length > 0 && (
         <div className="glass rounded-2xl p-6 space-y-4">

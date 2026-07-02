@@ -30,12 +30,14 @@ function genCode() {
 
 const PLATFORM_FEE_RATE = 0.02;
 
+// ClicknPay charges HH 4% on all gateway transactions.
+// We pass 3% to the buyer; HH absorbs the remaining 1%.
 const PROCESSING_FEES: Record<string, { rate: number; fixed: number }> = {
-  ecocash: { rate: 0.025, fixed: 0 },
-  onemoney: { rate: 0.025, fixed: 0 },
-  telecash: { rate: 0.025, fixed: 0 },
-  card: { rate: 0.035, fixed: 0.5 },
-  vpayments: { rate: 0.01, fixed: 0.5 },
+  ecocash: { rate: 0.03, fixed: 0 },
+  onemoney: { rate: 0.03, fixed: 0 },
+  telecash: { rate: 0.03, fixed: 0 },
+  card: { rate: 0.03, fixed: 0 },
+  vpayments: { rate: 0.03, fixed: 0 },
   zipit: { rate: 0, fixed: 0.5 },
   cash_on_delivery: { rate: 0, fixed: 0 },
 };
