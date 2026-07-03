@@ -64,14 +64,14 @@ export function PostListingModal({
   useEffect(() => {
     if (listing) {
       setForm({
-        title: listing.title ?? "",
-        category: (listing.category as ListingCategory) ?? "produce",
-        description: listing.description ?? "",
+        title: listing.title || "",
+        category: (listing.category as ListingCategory) || "produce",
+        description: listing.description || "",
         price: String(listing.price ?? ""),
         quantity: String(listing.quantity ?? ""),
-        unit: listing.unit ?? "kg",
-        location: listing.location ?? "",
-        province: listing.province ?? "Harare",
+        unit: listing.unit || "kg",
+        location: listing.location || "",
+        province: listing.province || "Harare",
         delivery_available: listing.delivery_available ?? false,
       });
     } else {
@@ -82,10 +82,15 @@ export function PostListingModal({
   const mut = useMutation({
     mutationFn: async () => {
       if (!user) throw new Error("You must be signed in.");
+      const priceNum = parseFloat(form.price);
+      const qtyNum = parseFloat(form.quantity);
+      if (isNaN(priceNum) || priceNum < 0) throw new Error("Enter a valid price");
+      if (isNaN(qtyNum) || qtyNum < 0) throw new Error("Enter a valid quantity");
       const parsed = schema.parse({
         ...form,
-        price: Number(form.price),
-        quantity: Number(form.quantity),
+        price: priceNum,
+        quantity: qtyNum,
+        province: form.province || "Harare",
       });
       if (isEdit) {
         const { error } = await supabase
