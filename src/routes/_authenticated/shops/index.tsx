@@ -85,7 +85,7 @@ function ShopsPage() {
             Verified agri-shops near you
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Vets, feeds, fertilizers, irrigation and tools across Zimbabwe.
+            Vets, feeds, fertilizers, irrigation and tools across your active market.
           </p>
         </div>
 

@@ -389,7 +389,7 @@ export async function downloadReceiptPDF(orders: OrderRow[], buyerName: string) 
     ["Payment", PAYMENT_METHOD_LABEL[order.payment_method]],
     ["Status", PAYMENT_STATUS_LABEL[order.payment_status]],
     ["Delivery", "Seller (2-5 days)"],
-    ["Location", "Zimbabwe"],
+    ["Active market", "Zimbabwe"],
   ];
   let dy = y + 44;
   rows.forEach(([k, v]) => {
@@ -562,7 +562,7 @@ export async function downloadReceiptPDF(orders: OrderRow[], buyerName: string) 
   text(doc, [210, 220, 210]);
   doc.setFont("helvetica", "normal");
   doc.setFontSize(7.5);
-  doc.text("The Agricultural Commerce Engine of Zimbabwe", M + fLogo + 12, fLogoY + 26);
+  doc.text("Agricultural trade infrastructure for local markets", M + fLogo + 12, fLogoY + 26);
 
   text(doc, BRAND_GOLD);
   doc.setFont("helvetica", "bold");
@@ -571,7 +571,7 @@ export async function downloadReceiptPDF(orders: OrderRow[], buyerName: string) 
   text(doc, [210, 220, 210]);
   doc.setFont("helvetica", "normal");
   doc.setFontSize(7);
-  doc.text("Stronger Farmers. Stronger Zimbabwe.", W - M, fLogoY + 26, { align: "right" });
+  doc.text("Stronger Farmers. Stronger Local Markets.", W - M, fLogoY + 26, { align: "right" });
 
   doc.save(`harvest-hub-receipt-${order.order_code}.pdf`);
 }
@@ -644,5 +644,5 @@ function drawPartyCard(
   text(doc, TEXT_MUTED);
   doc.setFont("helvetica", "normal");
   doc.setFontSize(8);
-  doc.text("Harare, Zimbabwe  •  Trusted Harvest Hub member", x + PAD, y + h - PAD + 4);
+  doc.text("Active market: Zimbabwe  •  Trusted Harvest Hub member", x + PAD, y + h - PAD + 4);
 }

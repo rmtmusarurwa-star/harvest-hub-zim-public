@@ -37,11 +37,11 @@ import { COMMODITIES, commodityChangePct } from "@/lib/market-data";
 export const Route = createFileRoute("/_authenticated/market-intelligence")({
   head: () => ({
     meta: [
-      { title: "Market Intelligence — Harvest Hub Zimbabwe" },
+      { title: "Market Intelligence — Harvest Hub" },
       {
         name: "description",
         content:
-          "Live commodity prices, regional demand heatmaps, and AI insights for Zimbabwean agriculture.",
+          "Live commodity prices, regional demand heatmaps, and AI insights for local agricultural markets.",
       },
     ],
   }),
@@ -405,7 +405,7 @@ function MarketIntelligencePage() {
             Read the market before you sell.
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Commodity prices, regional demand, and AI insights for Zimbabwean agriculture.
+            Commodity prices, regional demand, and AI insights for your active agricultural market.
           </p>
         </div>
         <Button onClick={handleDownloadPDF} disabled={downloading} variant="secondary">
@@ -544,7 +544,7 @@ function MarketIntelligencePage() {
       {/* Seasonal Calendar */}
       <div className="glass space-y-4 rounded-2xl border border-white/5 p-5">
         <h2 className="flex items-center gap-2 font-display text-lg">
-          <CalendarDays className="h-5 w-5 text-secondary" /> Zimbabwe Seasonal Calendar
+          <CalendarDays className="h-5 w-5 text-secondary" /> Active Market Seasonal Calendar
         </h2>
         <div className="overflow-x-auto">
           <div className="min-w-[600px]">
@@ -612,7 +612,7 @@ function MarketIntelligencePage() {
           <h3 className="font-display text-xl">Harvest Hub Weekly Market Brief</h3>
           <p className="max-w-xl text-sm text-muted-foreground">
             A branded PDF with the full price table, week-on-week movement, and a summary of key
-            Zimbabwean market signals from the past 7 days.
+            regional market signals from the past 7 days.
           </p>
         </div>
         <Button size="lg" variant="secondary" onClick={handleDownloadPDF} disabled={downloading}>

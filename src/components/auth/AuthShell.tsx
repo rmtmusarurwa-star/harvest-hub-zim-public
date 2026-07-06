@@ -33,10 +33,10 @@ export function AuthShell({ eyebrow, title, subtitle, children, footer }: Props)
 
           <div>
             <p className="text-xs uppercase tracking-[0.22em] text-secondary/80">
-              Premium Agricultural Commerce
+              Agricultural Trade Infrastructure
             </p>
             <h2 className="mt-3 font-display text-5xl leading-[1.05] text-foreground">
-              From the soil of Zimbabwe to a connected market.
+              From local harvests to connected markets.
             </h2>
             <p className="mt-5 max-w-md text-sm leading-relaxed text-muted-foreground">
               Built for farmers, buyers, suppliers and transporters. Trade produce, source
@@ -47,7 +47,7 @@ export function AuthShell({ eyebrow, title, subtitle, children, footer }: Props)
           <div className="flex items-center gap-6 text-xs text-muted-foreground">
             <span className="flex items-center gap-2">
               <span className="h-1.5 w-1.5 rounded-full bg-secondary" />
-              Trusted by growers across all 10 provinces
+              Starting in Zimbabwe, built for regional growth
             </span>
           </div>
         </motion.div>

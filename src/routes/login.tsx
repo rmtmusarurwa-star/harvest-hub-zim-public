@@ -86,7 +86,7 @@ function LoginPage() {
         >
           <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-secondary/20 bg-secondary/10 px-3 py-1.5 text-[11px] uppercase tracking-[0.22em] text-secondary/85 backdrop-blur">
             <span className="h-1.5 w-1.5 rounded-full bg-secondary" />
-            Harvest Hub Zimbabwe
+            Harvest Hub
           </div>
           <h1 className="font-display text-5xl leading-[1.02] tracking-tight md:text-6xl">
             Pick up where your{" "}
@@ -120,7 +120,7 @@ function LoginPage() {
             <div className="max-w-xs text-left">
               <div className="font-display text-xl text-foreground">Harvest Hub</div>
               <p className="mt-1 text-sm leading-relaxed text-foreground/68">
-                A connected trade desk for Zimbabwe's farms, buyers, transporters, and suppliers.
+                A connected trade desk for local farmers, buyers, transporters, and suppliers, starting in Zimbabwe.
               </p>
             </div>
           </div>

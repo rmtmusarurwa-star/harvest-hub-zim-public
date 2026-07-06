@@ -69,7 +69,7 @@ import { splitExistingBuyerTotal } from "@/lib/payment-fees";
 export const Route = createFileRoute("/_authenticated/financial-hub")({
   head: () => ({
     meta: [
-      { title: "Financial Hub — Harvest Hub Zimbabwe" },
+      { title: "Financial Hub — Harvest Hub" },
       {
         name: "description",
         content: "Track revenue, expenses, and order history for your farm or buyer account.",

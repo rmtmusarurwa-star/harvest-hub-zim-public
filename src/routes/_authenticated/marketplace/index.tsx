@@ -97,10 +97,10 @@ function MarketplacePage() {
             </span>
           </div>
           <h1 className="font-display text-3xl leading-tight sm:text-4xl md:text-5xl">
-            Zimbabwe's Farm Marketplace
+            Local Farm Marketplace
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Fresh listings from farmers across all ten provinces.
+            Fresh listings from local farmers in your active market.
           </p>
         </div>
 
@@ -230,7 +230,7 @@ function MarketplacePage() {
                 onChange={(e) => setProvince(e.target.value)}
                 className="w-full rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 text-sm text-foreground"
               >
-                <option value="all">All provinces</option>
+                <option value="all">All regions</option>
                 {PROVINCES.map((p) => (
                   <option key={p} value={p}>
                     {p}

@@ -9,7 +9,7 @@ export function PagePlaceholder({ title, description }: Props) {
       <div className="mb-6 flex items-baseline gap-3">
         <div className="h-2 w-2 rounded-full bg-secondary" />
         <span className="text-xs uppercase tracking-[0.22em] text-secondary/80">
-          Harvest Hub Zimbabwe
+          Harvest Hub
         </span>
       </div>
 

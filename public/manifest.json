@@ -1,7 +1,7 @@
 {
-  "name": "Harvest Hub Zimbabwe",
+  "name": "Harvest Hub",
   "short_name": "Harvest Hub",
-  "description": "Premium agricultural commerce connecting farmers, shops, and buyers across Zimbabwe.",
+  "description": "Agricultural trade infrastructure connecting farmers, buyers, transporters and agri-services across local markets, starting in Zimbabwe.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0a0e14",

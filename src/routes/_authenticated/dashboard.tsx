@@ -44,7 +44,7 @@ function DashboardPage() {
             Mhoro, {firstName}.
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Here's what's moving across Zimbabwe's farms and markets today.
+            Here's what's moving across your active agricultural market today.
           </p>
         </div>
         <Button asChild variant="outline" size="sm" className="self-start sm:self-auto">

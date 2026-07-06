@@ -522,7 +522,7 @@ function DiseaseIdPage() {
           Diagnose. Treat. Protect.
         </h1>
         <p className="text-sm text-muted-foreground">
-          Symptom checker, photo diagnosis and a Zimbabwe-focused disease library — for crops and
+          Symptom checker, photo diagnosis and an active-market disease library — starting with Zimbabwe for crops and
           livestock.
         </p>
       </motion.div>
@@ -995,7 +995,7 @@ function PhotoDiagnosisTab() {
           )}
         </Button>
         <p className="text-[10px] text-muted-foreground">
-          AI-assisted visual screening against a Zimbabwean disease knowledge base. Always confirm
+          AI-assisted visual screening against the active market's disease knowledge base. Always confirm
           with a vet or extension officer before treating.
         </p>
       </div>
@@ -1021,7 +1021,7 @@ function PhotoDiagnosisTab() {
               <ul className="space-y-1 text-xs text-muted-foreground">
                 <li>· Detecting subject and framing</li>
                 <li>· Extracting visual features</li>
-                <li>· Matching against Zimbabwean disease patterns</li>
+                <li>· Matching against active-market disease patterns</li>
                 <li>· Scoring most likely diagnoses</li>
               </ul>
             </motion.div>
@@ -1220,7 +1220,7 @@ function VetDirectoryTab() {
               <a
                 href={whatsappLink(
                   v.whatsapp,
-                  `Hi Dr, I need a consultation via Harvest Hub Zimbabwe.`,
+                  `Hi Dr, I need a consultation via Harvest Hub.`,
                 )}
                 target="_blank"
                 rel="noreferrer"

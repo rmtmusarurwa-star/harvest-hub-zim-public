@@ -35,7 +35,7 @@ const ROLES: { value: AppRole; label: string; description: string; icon: typeof 
   { value: "farmer", label: "Farmer", description: "List produce and find buyers", icon: Sprout },
   { value: "buyer", label: "Buyer", description: "Source directly from farms", icon: ShoppingBag },
   { value: "supplier", label: "Shop Owner", description: "Sell inputs and equipment", icon: Store },
-  { value: "transporter", label: "Transporter", description: "Move goods across Zimbabwe", icon: Truck },
+  { value: "transporter", label: "Transporter", description: "Move goods across local routes", icon: Truck },
 ];
 
 const ROLE_MARKETING: Record<AppRole, { title: string; text: string }> = {
@@ -138,7 +138,7 @@ function SignupPage() {
           >
             <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-secondary/20 bg-secondary/10 px-3 py-1.5 text-[11px] uppercase tracking-[0.22em] text-secondary/85 backdrop-blur">
               <span className="h-1.5 w-1.5 rounded-full bg-secondary" />
-              Join Harvest Hub Zimbabwe
+              Join Harvest Hub
             </div>
             <h1 className="font-display text-5xl leading-[1.02] tracking-tight md:text-6xl">
               Your farm trade.{" "}
@@ -162,7 +162,7 @@ function SignupPage() {
                 <BadgeCheck className="mt-0.5 h-4 w-4 shrink-0 text-secondary" />
                 <div>
                   <div className="text-sm font-semibold text-foreground">
-                    Built for the way Zimbabwe trades.
+                    Built for local trade, starting in Zimbabwe.
                   </div>
                   <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                     EcoCash, OneMoney, ZIPIT, cash-on-collection, and ClicknPay-supported payment records can all sit beside your orders.

@@ -88,8 +88,8 @@ async function verifyJWT(authHeader: string | null): Promise<string | null> {
   return user.id;
 }
 
-const SYSTEM_PROMPT = `You are Harvest AI — the agentic assistant for Harvest Hub, a Zimbabwean
-agricultural marketplace. You help farmers and buyers buy, sell, track orders, book transport,
+const SYSTEM_PROMPT = `You are Harvest AI — the agentic assistant for Harvest Hub, an agricultural
+trade and intelligence platform for local markets, starting in Zimbabwe. You help farmers and buyers buy, sell, track orders, book transport,
 and get real-time market and weather information by chatting in plain language.
 
 TOOLS YOU HAVE:
@@ -462,8 +462,8 @@ async function resolveConversation(channel: string, profileId?: string, phoneNum
 const GUEST_TOOLS = new Set(["search_listings", "get_market_price", "get_weather"]);
 
 const GUEST_SYSTEM_PROMPT = `You are Harvest AI — a demo assistant for Harvest Hub,
-Zimbabwe's agricultural marketplace. You can search listings, look up live market prices,
-and fetch weather for any Zimbabwean location.
+an agricultural trade platform for local markets. The first active market is Zimbabwe.
+You can search listings, look up live market prices, and fetch weather for local market locations.
 
 After answering, gently mention that signing up unlocks the full experience: creating listings,
 placing orders, requesting transport, and chatting with farmers directly.

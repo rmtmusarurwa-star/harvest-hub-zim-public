@@ -218,7 +218,7 @@ function ReceiptsPage() {
 <div class="head">
   <div>
     <h1>HARVEST HUB</h1>
-    <div class="muted">Zimbabwe · Receipt</div>
+    <div class="muted">Active market: Zimbabwe · Receipt</div>
   </div>
   <div style="text-align:right">
     <div class="badge">${PAYMENT_STATUS_LABEL[o.payment_status]}</div>
@@ -675,7 +675,7 @@ function ReceiptPreview(props: {
           <div>
             <div className="font-display text-lg">HARVEST HUB</div>
             <div className="text-[11px] uppercase tracking-widest text-secondary/80">
-              Zimbabwe · Receipt
+              Active market: Zimbabwe · Receipt
             </div>
           </div>
           <Badge variant="outline" className={cn("text-[10px]", STATUS_COLOR[o.payment_status])}>

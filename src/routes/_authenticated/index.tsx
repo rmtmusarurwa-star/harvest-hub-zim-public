@@ -24,6 +24,10 @@ import {
   Landmark,
   Banknote,
   BadgeCheck,
+  Globe2,
+  Languages,
+  Ruler,
+  Route as RouteIcon,
 } from "lucide-react";
 import { Wordmark } from "@/components/brand/Wordmark";
 import { supabase } from "@/integrations/supabase/client";
@@ -88,18 +92,18 @@ const FARMER_STEPS = [
 ];
 
 const BUYER_STEPS = [
-  { icon: Store, step: "1", title: "Search what you need", desc: "Maize, tomatoes, cattle, tractors, and more are all here. Filter by province, price, and quantity." },
-  { icon: BarChart3, step: "2", title: "See the real price", desc: "Market prices are pulled from actual live listings, not a static table someone last updated in 2022." },
-  { icon: ShoppingBag, step: "3", title: "Order and pay", desc: "EcoCash, ZipIt or cash on delivery. Place the order, track it, get your produce." },
+  { icon: Store, step: "1", title: "Search what you need", desc: "Maize, tomatoes, cattle, tractors, and more are all here. Filter by region, price, and quantity." },
+  { icon: BarChart3, step: "2", title: "See the real price", desc: "Regional market prices are pulled from actual live listings, not a static table someone last updated in 2022." },
+  { icon: ShoppingBag, step: "3", title: "Order and pay", desc: "Use the payment methods supported in your active market. Place the order, track it, get your produce." },
 ];
 
 const FEATURES = [
   { icon: Bot, title: "Harvest AI", desc: "Type a question in Shona, Ndebele or English. It pulls live prices, weather, and disease guidance, then answers in seconds. Also on WhatsApp." },
   { icon: BarChart3, title: "Market prices", desc: "What's soya beans going for in Gweru right now? The data comes from active listings, not guesswork." },
-  { icon: Store, title: "Agri-Shops", desc: "Agro-vets, feed suppliers, irrigation equipment and more. Open your own shop or browse verified stores across Zimbabwe." },
+  { icon: Store, title: "Input suppliers", desc: "Agro-vets, feed suppliers, irrigation equipment and more. Open your own shop or browse verified stores in your active market." },
   { icon: Truck, title: "Transport", desc: "Post a request with your cargo, route and budget. Nearby drivers respond. You don't have to know anyone." },
   { icon: ShieldCheck, title: "Verified sellers", desc: "Every listing links to a real Harvest Hub account. One tap to report anything that looks off." },
-  { icon: TrendingUp, title: "Dashboard", desc: "Your listings, orders, and revenue in one place. No spreadsheets." },
+  { icon: TrendingUp, title: "Export readiness", desc: "Keep clean listings, order records, routes and settlement trails so local trade can grow into regional trade." },
 ];
 
 const TESTIMONIALS = [
@@ -128,6 +132,34 @@ const PAYMENT_METHODS = [
   { label: "OneMoney", icon: Phone, desc: "NetOne wallet" },
   { label: "ZIPIT", icon: Landmark, desc: "Bank transfer" },
   { label: "Cash", icon: Banknote, desc: "On collection" },
+];
+
+const POSITIONING_PROOF = [
+  "Starting in Zimbabwe",
+  "Built for African agricultural markets",
+  "Designed for local trade, regional expansion and export readiness",
+];
+
+const LOCAL_MARKET_FIELDS = [
+  { icon: Globe2, title: "Country", desc: "Each market can define its own operating country and launch status." },
+  { icon: MapPin, title: "Province or region", desc: "Listings, prices and transport demand can be grouped by local regions." },
+  { icon: Store, title: "District or city", desc: "Search stays useful at the level where buyers and sellers actually trade." },
+  { icon: Wallet, title: "Currency", desc: "Pricing and settlement can follow the active market's currency rules." },
+  { icon: Languages, title: "Language", desc: "Harvest AI and product copy can adapt to local languages over time." },
+  { icon: Ruler, title: "Units", desc: "Kg, tonnes, crates, head, bags and local units can be handled per category." },
+  { icon: Landmark, title: "Local payments", desc: "Payment methods can change by country without changing the trade flow." },
+  { icon: Package, title: "Market categories", desc: "Produce, livestock, inputs and services can be tuned by market." },
+  { icon: RouteIcon, title: "Transport zones", desc: "Local routes work now, with cross-border corridors ready later." },
+];
+
+const MARKETS = [
+  { name: "Zimbabwe", status: "Active market" },
+  { name: "Zambia", status: "Coming soon" },
+  { name: "Botswana", status: "Coming soon" },
+  { name: "South Africa", status: "Coming soon" },
+  { name: "Malawi", status: "Coming soon" },
+  { name: "Mozambique", status: "Coming soon" },
+  { name: "Kenya", status: "Coming soon" },
 ];
 
 const AI_DEMOS = [
@@ -200,7 +232,7 @@ function LandingPage() {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-secondary opacity-75" />
                 <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-secondary" />
               </span>
-              Zimbabwe's Agricultural Marketplace
+              Agricultural trade infrastructure for local markets
             </motion.div>
 
             <motion.div
@@ -214,7 +246,7 @@ function LandingPage() {
             </motion.div>
 
             <h1 className="font-display text-5xl leading-[1.05] tracking-tight md:text-7xl">
-              {"Grow more.".split(" ").map((word, i) => (
+              {"Trade locally.".split(" ").map((word, i) => (
                 <motion.span
                   key={i}
                   initial={{ opacity: 0, y: 30, rotateX: -40 }}
@@ -227,7 +259,7 @@ function LandingPage() {
                 </motion.span>
               ))}
               <br />
-              {"Sell smarter.".split(" ").map((word, i) => (
+              {"Grow regionally.".split(" ").map((word, i) => (
                 <motion.span
                   key={i}
                   initial={{ opacity: 0, y: 30, rotateX: -40 }}
@@ -247,8 +279,24 @@ function LandingPage() {
               transition={{ delay: 0.75, duration: 0.6 }}
               className="mt-6 max-w-xl text-base leading-relaxed text-foreground/70 md:text-lg"
             >
-              Zimbabwe's farm marketplace. List produce, find buyers, check prices, book transport, and ask an AI agent anything in Shona, Ndebele or English.
+              Harvest Hub connects farmers, buyers, transporters and agri-services in local markets, starting with Zimbabwe. Post harvests, find verified supply, arrange logistics, compare regional market prices and prepare for wider trade.
             </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.82, duration: 0.55 }}
+              className="mt-5 flex flex-wrap gap-2"
+            >
+              {POSITIONING_PROOF.map((item) => (
+                <span
+                  key={item}
+                  className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs text-foreground/72 backdrop-blur"
+                >
+                  {item}
+                </span>
+              ))}
+            </motion.div>
 
             <motion.div
               initial={{ opacity: 0, y: 12 }}
@@ -465,6 +513,9 @@ function LandingPage() {
             <span className="text-[11px] uppercase tracking-[0.22em] text-secondary/80">What's included</span>
           </div>
           <h2 className="font-display text-3xl md:text-4xl">One platform. The whole chain.</h2>
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+            Local trade, verified farmers and buyers, transport and logistics, market intelligence, input suppliers, and cross-border readiness in one operating system.
+          </p>
         </motion.div>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map(({ icon: Icon, title, desc }, i) => (
@@ -486,6 +537,57 @@ function LandingPage() {
             </motion.div>
           ))}
         </div>
+      </section>
+
+      {/* ── Market selector and localisation ─────────────────────────────── */}
+      <section className="mx-auto max-w-7xl px-4 pb-24 lg:px-6">
+        <RevealOnScroll className="glass overflow-hidden rounded-3xl">
+          <div className="grid gap-0 lg:grid-cols-[0.85fr_1.15fr]">
+            <div className="border-b border-white/5 p-8 lg:border-b-0 lg:border-r lg:p-10">
+              <div className="mb-3 flex items-center gap-2">
+                <Globe2 className="h-5 w-5 text-secondary" />
+                <span className="text-[11px] uppercase tracking-[0.22em] text-secondary/80">Market selector</span>
+              </div>
+              <h2 className="font-display text-3xl md:text-4xl">Active market: Zimbabwe</h2>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                Zimbabwe stays the first active market. The platform is being structured so the same trade flow can expand into nearby markets without losing local rules, payments, routes or languages.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-2">
+                {MARKETS.map((market) => (
+                  <div
+                    key={market.name}
+                    className={`rounded-xl border px-3 py-2 ${
+                      market.status === "Active market"
+                        ? "border-secondary/40 bg-secondary/10 text-secondary"
+                        : "border-white/8 bg-white/[0.035] text-muted-foreground"
+                    }`}
+                  >
+                    <div className="text-sm font-semibold">{market.name}</div>
+                    <div className="text-[10px] uppercase tracking-wider">{market.status}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="p-8 lg:p-10">
+              <div className="mb-6">
+                <div className="mb-2 flex items-center gap-2">
+                  <span className="h-2 w-2 rounded-full bg-secondary" />
+                  <span className="text-[11px] uppercase tracking-[0.22em] text-secondary/80">Location-aware by design</span>
+                </div>
+                <h3 className="font-display text-2xl">Built for local rules, not generic trade.</h3>
+              </div>
+              <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                {LOCAL_MARKET_FIELDS.map(({ icon: Icon, title, desc }) => (
+                  <div key={title} className="rounded-2xl border border-white/8 bg-white/[0.03] p-4">
+                    <Icon className="mb-3 h-4 w-4 text-secondary" />
+                    <div className="text-sm font-semibold text-foreground">{title}</div>
+                    <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </RevealOnScroll>
       </section>
 
       {/* ── Why Harvest Hub ──────────────────────────────────────────────── */}
@@ -593,7 +695,7 @@ function LandingPage() {
         </RevealOnScroll>
       </section>
 
-      {/* ── Zimbabwe heatmap ─────────────────────────────────────────────── */}
+      {/* ── Active market heatmap ────────────────────────────────────────── */}
       <section className="mx-auto max-w-7xl px-4 pb-24 lg:px-6">
         <RevealOnScroll>
           <ZimbabweHeatmap />
@@ -652,7 +754,7 @@ function LandingPage() {
                 </div>
                 <h2 className="font-display text-3xl md:text-4xl">Everything your farm needs, in one place.</h2>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                  Browse agro-vets, feed suppliers, irrigation equipment, fertilizers and more. Every shop is verified and rated. Or open your own shop and reach buyers across all 10 provinces.
+                  Browse agro-vets, feed suppliers, irrigation equipment, fertilizers and more. Every shop is verified and rated. Or open your own shop and reach buyers across your region.
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Link to="/shops" className="inline-flex items-center gap-2 rounded-xl bg-secondary px-5 py-2.5 text-sm font-semibold text-primary transition hover:bg-secondary/90">
@@ -729,7 +831,7 @@ function LandingPage() {
       <footer className="border-t border-white/5 py-8">
         <div className="mx-auto flex max-w-7xl flex-col items-center gap-3 px-4 text-center text-xs text-muted-foreground sm:flex-row sm:justify-between lg:px-6">
           <Wordmark size={22} />
-          <span>© {new Date().getFullYear()} Harvest Hub. Connecting Zimbabwe's farms.</span>
+          <span>© {new Date().getFullYear()} Harvest Hub. Connecting local agricultural markets, starting with Zimbabwe.</span>
           <div className="flex items-center gap-4">
             <Link to="/marketplace" className="transition-colors hover:text-foreground">Marketplace</Link>
             <Link to="/shops" className="transition-colors hover:text-foreground">Shops</Link>

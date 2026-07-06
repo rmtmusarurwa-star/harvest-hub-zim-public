@@ -44,11 +44,11 @@ import { FORUM_CATEGORIES, categoryLabel, type ForumPostRow } from "@/lib/forum-
 export const Route = createFileRoute("/_authenticated/community")({
   head: () => ({
     meta: [
-      { title: "Community Forum — Harvest Hub Zimbabwe" },
+      { title: "Community Forum — Harvest Hub" },
       {
         name: "description",
         content:
-          "Discuss farming, livestock, market trends, and share success stories with Zimbabwean farmers.",
+          "Discuss farming, livestock, market trends, and share success stories with local farmers.",
       },
     ],
   }),

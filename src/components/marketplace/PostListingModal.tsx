@@ -201,7 +201,7 @@ export function PostListingModal({
               <div>
                 <h3 className="font-display text-xl">{isEdit ? "Edit Listing" : "Post a Listing"}</h3>
                 <p className="text-xs text-muted-foreground">
-                  {isEdit ? "Update the details below and save." : "Reach buyers across Zimbabwe in seconds."}
+                  {isEdit ? "Update the details below and save." : "Reach buyers across your active market in seconds."}
                 </p>
               </div>
               <button

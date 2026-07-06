@@ -39,7 +39,7 @@ const AGENT_META: Record<AgentKind, {
     name: "Market Intelligence Agent",
     icon: BarChart3,
     idleSummary: "Tap to check prices",
-    launchMessage: "Give me a commodity price summary for Zimbabwe right now. Which crops are getting the best prices?",
+    launchMessage: "Give me a commodity price summary for my active market right now. Which crops are getting the best prices?",
   },
   transport: {
     name: "Transport Agent",

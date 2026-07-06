@@ -1,8 +1,8 @@
 /**
- * Zimbabwe Province Activity Heatmap
+ * Active Market Province Activity Heatmap
  *
- * SVG map of Zimbabwe's provinces, backed by live listing activity pulled
- * from Supabase.
+ * SVG map for the first active market, backed by live listing activity pulled
+ * from Supabase. Zimbabwe is the launch market.
  *
  * If `listings.province` is empty in dev, falls back to seed numbers so the
  * map never looks broken.
@@ -167,15 +167,15 @@ export function ZimbabweHeatmap() {
       <div className="mb-2 flex items-center gap-2">
         <MapPin className="h-4 w-4 text-secondary" />
         <span className="text-[11px] uppercase tracking-[0.22em] text-secondary/80">
-          Live across Zimbabwe
+          Active market: Zimbabwe
         </span>
       </div>
       <h2 className="font-display text-3xl md:text-4xl">
-        Activity in every province.
+        Starting with Zimbabwe. Designed for regional expansion.
       </h2>
       <p className="mt-3 max-w-md text-sm text-muted-foreground">
-        Brighter regions = more active listings right now. Tap a province to see
-        its share of the marketplace.
+        Brighter regions show more active listings in the current launch market.
+        The same view can support new countries, regions and transport zones as Harvest Hub expands.
       </p>
 
       <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[1.25fr_0.95fr] lg:items-center">
@@ -215,7 +215,7 @@ export function ZimbabweHeatmap() {
         <div className="space-y-4">
           <div className="rounded-2xl border border-secondary/15 bg-secondary/5 p-5">
             <div className="text-xs uppercase tracking-widest text-secondary/70">
-              Live listings nationwide
+              Live listings in active market
             </div>
             <div className="mt-1 font-display text-4xl text-secondary">
               {totalActivity.toLocaleString()}

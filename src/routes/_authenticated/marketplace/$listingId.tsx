@@ -140,7 +140,7 @@ function ListingDetailPage() {
   const fresh = freshnessLabel(listing.created_at);
   const farmerName =
     farmerProfile.data?.full_name?.trim() ||
-    (listing.farmer_id === "mock" ? "Verified ZW Farmer" : "Harvest Hub Farmer");
+    (listing.farmer_id === "mock" ? "Verified Local Farmer" : "Harvest Hub Farmer");
 
   return (
     <section className="mx-auto max-w-6xl space-y-6">
@@ -329,7 +329,7 @@ function ListingDetailPage() {
                     <ShieldCheck className="h-3 w-3" /> Verified
                   </span>
                 </div>
-                <div className="text-xs text-muted-foreground">Member · Harvest Hub Zimbabwe</div>
+                <div className="text-xs text-muted-foreground">Member · Harvest Hub</div>
               </div>
               <Button size="sm" variant="outline">
                 View Profile

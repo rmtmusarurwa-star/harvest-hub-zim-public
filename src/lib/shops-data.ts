@@ -64,7 +64,7 @@ export const MOCK_SHOPS: ShopRow[] = [
     location: "Borrowdale, Harare",
     province: "Harare",
     description:
-      "Trusted veterinary supplies serving Zimbabwean farmers since 2008. Vaccines, dewormers, antibiotics and animal health consultations.",
+      "Trusted veterinary supplies serving local farmers since 2008. Vaccines, dewormers, antibiotics and animal health consultations.",
     verified: true,
     rating: 4.8,
     logo_url: null,

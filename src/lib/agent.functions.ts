@@ -19,8 +19,8 @@ const AgentResponse = z.object({
 
 export type AgentResult = z.infer<typeof AgentResponse>;
 
-const SYSTEM = `You are Harvest AI, an agentic assistant for a Zimbabwean
-agricultural marketplace (Harvest Hub). The user is a farmer or buyer.
+const SYSTEM = `You are Harvest AI, an agentic assistant for Harvest Hub, an agricultural
+trade and intelligence platform for local markets, starting in Zimbabwe. The user is a farmer or buyer.
 Their input may be in English, Shona, or Ndebele.
 
 Pick the single agent best suited to handle the request:
@@ -31,7 +31,7 @@ Pick the single agent best suited to handle the request:
 - transport: vehicle/transport booking or quotes
 
 Return a short summary (one sentence, max 14 words) plus up to 3 concrete,
-plausible result cards specific to Zimbabwe (real-sounding operator names,
+plausible result cards for the user's active market, currently Zimbabwe (real-sounding operator names,
 USD prices, real cities like Harare/Bulawayo/Mutare/Gweru).
 Score = confidence the card fits the request (0-100).
 

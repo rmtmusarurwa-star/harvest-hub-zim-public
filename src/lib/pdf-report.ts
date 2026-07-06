@@ -90,7 +90,7 @@ export function drawReportHeader(doc: jsPDF, opts: { title: string; subtitle?: s
 }
 
 /** Branded footer band — matches the header band, goes at the bottom of every page. */
-export function drawReportFooter(doc: jsPDF, tagline = "Stronger Farmers. Stronger Zimbabwe.") {
+export function drawReportFooter(doc: jsPDF, tagline = "Stronger Farmers. Stronger Local Markets.") {
   const W = doc.internal.pageSize.getWidth();
   const H = doc.internal.pageSize.getHeight();
   const M = 36;

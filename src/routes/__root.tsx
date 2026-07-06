@@ -82,24 +82,27 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
       { name: "apple-mobile-web-app-title", content: "Harvest Hub" },
-      { title: "Harvest Hub Zimbabwe — Premium Agricultural Commerce" },
+      { title: "Harvest Hub — Agricultural Trade Infrastructure for Local Markets" },
       {
         name: "description",
         content:
-          "Harvest Hub Zimbabwe is a premium agricultural commerce platform connecting farmers, shops, transport and markets.",
+          "Harvest Hub is an agricultural trade platform connecting farmers, buyers, transporters and agri-services across local markets, starting in Zimbabwe.",
       },
-      { name: "author", content: "Harvest Hub Zimbabwe" },
-      { property: "og:title", content: "Harvest Hub Zimbabwe — Premium Agricultural Commerce" },
+      { name: "author", content: "Harvest Hub" },
+      { property: "og:title", content: "Harvest Hub — Agricultural Trade Infrastructure for Local Markets" },
       {
         property: "og:description",
-        content: "Premium agricultural commerce for Zimbabwe.",
+        content:
+          "Connect farmers, buyers, transporters and agri-services across local markets, starting in Zimbabwe.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { name: "twitter:title", content: "Harvest Hub Zimbabwe — Premium Agricultural Commerce" },
-      { name: "description", content: "Harvest Hub ZW is a premium agricultural commerce platform for Zimbabwe." },
-      { property: "og:description", content: "Harvest Hub ZW is a premium agricultural commerce platform for Zimbabwe." },
-      { name: "twitter:description", content: "Harvest Hub ZW is a premium agricultural commerce platform for Zimbabwe." },
+      { name: "twitter:title", content: "Harvest Hub — Agricultural Trade Infrastructure for Local Markets" },
+      {
+        name: "twitter:description",
+        content:
+          "An agricultural trade and intelligence platform for local markets, starting in Zimbabwe.",
+      },
       { property: "og:image", content: "https://harvesthubfarm.com/harvest-hub-logo.png" },
       { name: "twitter:image", content: "https://harvesthubfarm.com/harvest-hub-logo.png" },
     ],

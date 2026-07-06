@@ -118,7 +118,7 @@ function AdminPage() {
         <div>
           <h1 className="font-display text-3xl md:text-4xl">Admin Panel</h1>
           <p className="text-sm text-muted-foreground">
-            Platform oversight for Harvest Hub Zimbabwe
+            Platform oversight for Harvest Hub's active markets
           </p>
         </div>
       </motion.div>

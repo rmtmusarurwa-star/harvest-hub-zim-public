@@ -106,10 +106,10 @@ function FarmersDirectoryPage() {
             <Users className="h-3.5 w-3.5" /> Farmers Directory
           </div>
           <h1 className="font-display text-3xl text-foreground sm:text-4xl">
-            Verified Zimbabwean farmers
+            Verified local farmers
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Discover producers across the country. Trust scores blend listings, reviews and follower momentum.
+            Discover producers across your active market. Trust scores blend listings, reviews and follower momentum.
           </p>
         </div>
       </motion.div>
@@ -159,7 +159,7 @@ function FarmersDirectoryPage() {
                 onChange={(e) => setProvince(e.target.value)}
                 className="h-9 w-full rounded-md border border-input bg-transparent px-2 text-sm"
               >
-                <option value="all">All provinces</option>
+                <option value="all">All regions</option>
                 {PROVINCES.map((p) => (
                   <option key={p} value={p}>
                     {p}
