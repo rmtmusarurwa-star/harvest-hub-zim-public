@@ -265,10 +265,13 @@ function OverviewTab() {
     { label: "Buyers", value: stats.buyers, icon: Users },
     { label: "Active Listings", value: stats.listings, icon: Package },
     { label: "Orders (Month)", value: stats.orders, icon: ShoppingCart },
-    { label: "Revenue (Month)", value: `$${stats.revenue.toFixed(2)}`, icon: DollarSign },
+    { label: "GMV (Month)", value: `$${stats.revenue.toFixed(2)}`, icon: DollarSign },
   ];
 
-  const commission = stats.revenue * 0.02;
+  // Platform fee is the spread between total_amount and subtotal.
+  // Since total = subtotal × 1.02 for card/bank payments, fee ≈ total × (0.02/1.02).
+  // The detailed payout_obligations section below uses the exact figure.
+  const commission = stats.revenue * (0.02 / 1.02);
 
   return (
     <div className="space-y-6">

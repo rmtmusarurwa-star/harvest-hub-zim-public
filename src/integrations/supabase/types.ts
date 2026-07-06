@@ -80,6 +80,99 @@ export type Database = {
         }
         Relationships: []
       }
+      agent_conversations: {
+        Row: {
+          channel: Database["public"]["Enums"]["agent_channel"]
+          created_at: string
+          id: string
+          last_message_at: string
+          profile_id: string | null
+          state: Json
+          whatsapp_user_id: string | null
+        }
+        Insert: {
+          channel: Database["public"]["Enums"]["agent_channel"]
+          created_at?: string
+          id?: string
+          last_message_at?: string
+          profile_id?: string | null
+          state?: Json
+          whatsapp_user_id?: string | null
+        }
+        Update: {
+          channel?: Database["public"]["Enums"]["agent_channel"]
+          created_at?: string
+          id?: string
+          last_message_at?: string
+          profile_id?: string | null
+          state?: Json
+          whatsapp_user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "agent_conversations_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "agent_conversations_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "public_profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "agent_conversations_whatsapp_user_id_fkey"
+            columns: ["whatsapp_user_id"]
+            isOneToOne: false
+            referencedRelation: "whatsapp_users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      agent_messages: {
+        Row: {
+          content: string | null
+          conversation_id: string
+          created_at: string
+          direction: string
+          id: string
+          media_url: string | null
+          tool_calls: Json | null
+          type: string
+        }
+        Insert: {
+          content?: string | null
+          conversation_id: string
+          created_at?: string
+          direction: string
+          id?: string
+          media_url?: string | null
+          tool_calls?: Json | null
+          type?: string
+        }
+        Update: {
+          content?: string | null
+          conversation_id?: string
+          created_at?: string
+          direction?: string
+          id?: string
+          media_url?: string | null
+          tool_calls?: Json | null
+          type?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "agent_messages_conversation_id_fkey"
+            columns: ["conversation_id"]
+            isOneToOne: false
+            referencedRelation: "agent_conversations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       conversations: {
         Row: {
           buyer_id: string
@@ -120,10 +213,24 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "conversations_buyer_id_fkey"
+            columns: ["buyer_id"]
+            isOneToOne: false
+            referencedRelation: "public_profiles"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "conversations_farmer_id_fkey"
             columns: ["farmer_id"]
             isOneToOne: false
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "conversations_farmer_id_fkey"
+            columns: ["farmer_id"]
+            isOneToOne: false
+            referencedRelation: "public_profiles"
             referencedColumns: ["id"]
           },
           {
@@ -309,6 +416,13 @@ export type Database = {
             referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "farmer_details_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "public_profiles"
+            referencedColumns: ["id"]
+          },
         ]
       }
       farmer_follows: {
@@ -336,10 +450,24 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "farmer_follows_farmer_id_fkey"
+            columns: ["farmer_id"]
+            isOneToOne: false
+            referencedRelation: "public_profiles"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "farmer_follows_follower_id_fkey"
             columns: ["follower_id"]
             isOneToOne: false
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "farmer_follows_follower_id_fkey"
+            columns: ["follower_id"]
+            isOneToOne: false
+            referencedRelation: "public_profiles"
             referencedColumns: ["id"]
           },
         ]
@@ -350,6 +478,7 @@ export type Database = {
           created_at: string
           farmer_id: string
           id: string
+          order_id: string | null
           rating: number
           reviewer_id: string
         }
@@ -358,6 +487,7 @@ export type Database = {
           created_at?: string
           farmer_id: string
           id?: string
+          order_id?: string | null
           rating: number
           reviewer_id: string
         }
@@ -366,6 +496,7 @@ export type Database = {
           created_at?: string
           farmer_id?: string
           id?: string
+          order_id?: string | null
           rating?: number
           reviewer_id?: string
         }
@@ -378,10 +509,31 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "farmer_reviews_farmer_id_fkey"
+            columns: ["farmer_id"]
+            isOneToOne: false
+            referencedRelation: "public_profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "farmer_reviews_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "farmer_reviews_reviewer_id_fkey"
             columns: ["reviewer_id"]
             isOneToOne: false
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "farmer_reviews_reviewer_id_fkey"
+            columns: ["reviewer_id"]
+            isOneToOne: false
+            referencedRelation: "public_profiles"
             referencedColumns: ["id"]
           },
         ]
@@ -552,6 +704,24 @@ export type Database = {
         }
         Relationships: []
       }
+      guest_rate_limits: {
+        Row: {
+          count: number
+          ip_hash: string
+          window_start: string
+        }
+        Insert: {
+          count?: number
+          ip_hash: string
+          window_start?: string
+        }
+        Update: {
+          count?: number
+          ip_hash?: string
+          window_start?: string
+        }
+        Relationships: []
+      }
       listings: {
         Row: {
           category: Database["public"]["Enums"]["listing_category"]
@@ -670,6 +840,13 @@ export type Database = {
             referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "messages_sender_id_fkey"
+            columns: ["sender_id"]
+            isOneToOne: false
+            referencedRelation: "public_profiles"
+            referencedColumns: ["id"]
+          },
         ]
       }
       notifications: {
@@ -707,6 +884,8 @@ export type Database = {
           buyer_id: string
           created_at: string
           farmer_id: string
+          fulfillment_notes: string | null
+          fulfillment_status: Database["public"]["Enums"]["fulfillment_status"]
           id: string
           listing_id: string | null
           listing_title: string
@@ -727,6 +906,8 @@ export type Database = {
           buyer_id: string
           created_at?: string
           farmer_id: string
+          fulfillment_notes?: string | null
+          fulfillment_status?: Database["public"]["Enums"]["fulfillment_status"]
           id?: string
           listing_id?: string | null
           listing_title?: string
@@ -747,6 +928,8 @@ export type Database = {
           buyer_id?: string
           created_at?: string
           farmer_id?: string
+          fulfillment_notes?: string | null
+          fulfillment_status?: Database["public"]["Enums"]["fulfillment_status"]
           id?: string
           listing_id?: string | null
           listing_title?: string
@@ -762,6 +945,95 @@ export type Database = {
           unit?: string
           unit_price?: number
           updated_at?: string
+        }
+        Relationships: []
+      }
+      payout_obligations: {
+        Row: {
+          created_at: string
+          disbursed_at: string | null
+          disbursed_by: string | null
+          gross_amount: number
+          id: string
+          net_amount: number
+          notes: string | null
+          order_id: string
+          payment_reference: string
+          platform_fee: number
+          seller_id: string
+          status: string
+        }
+        Insert: {
+          created_at?: string
+          disbursed_at?: string | null
+          disbursed_by?: string | null
+          gross_amount: number
+          id?: string
+          net_amount: number
+          notes?: string | null
+          order_id: string
+          payment_reference: string
+          platform_fee: number
+          seller_id: string
+          status?: string
+        }
+        Update: {
+          created_at?: string
+          disbursed_at?: string | null
+          disbursed_by?: string | null
+          gross_amount?: number
+          id?: string
+          net_amount?: number
+          notes?: string | null
+          order_id?: string
+          payment_reference?: string
+          platform_fee?: number
+          seller_id?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payout_obligations_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: true
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      payout_settings: {
+        Row: {
+          bank_account_name: string
+          bank_account_number: string
+          bank_name: string
+          created_at: string
+          ecocash_number: string
+          id: string
+          onemoney_number: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          bank_account_name?: string
+          bank_account_number?: string
+          bank_name?: string
+          created_at?: string
+          ecocash_number?: string
+          id?: string
+          onemoney_number?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          bank_account_name?: string
+          bank_account_number?: string
+          bank_name?: string
+          created_at?: string
+          ecocash_number?: string
+          id?: string
+          onemoney_number?: string
+          updated_at?: string
+          user_id?: string
         }
         Relationships: []
       }
@@ -1206,9 +1478,80 @@ export type Database = {
         }
         Relationships: []
       }
+      whatsapp_users: {
+        Row: {
+          created_at: string
+          display_name: string | null
+          id: string
+          linked_profile_id: string | null
+          phone_number: string
+          preferred_language: string
+        }
+        Insert: {
+          created_at?: string
+          display_name?: string | null
+          id?: string
+          linked_profile_id?: string | null
+          phone_number: string
+          preferred_language?: string
+        }
+        Update: {
+          created_at?: string
+          display_name?: string | null
+          id?: string
+          linked_profile_id?: string | null
+          phone_number?: string
+          preferred_language?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "whatsapp_users_linked_profile_id_fkey"
+            columns: ["linked_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "whatsapp_users_linked_profile_id_fkey"
+            columns: ["linked_profile_id"]
+            isOneToOne: false
+            referencedRelation: "public_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
-      [_ in never]: never
+      public_profiles: {
+        Row: {
+          avatar_url: string | null
+          bio: string | null
+          created_at: string | null
+          full_name: string | null
+          id: string | null
+          location: string | null
+          role: Database["public"]["Enums"]["user_role"] | null
+        }
+        Insert: {
+          avatar_url?: string | null
+          bio?: string | null
+          created_at?: string | null
+          full_name?: string | null
+          id?: string | null
+          location?: string | null
+          role?: Database["public"]["Enums"]["user_role"] | null
+        }
+        Update: {
+          avatar_url?: string | null
+          bio?: string | null
+          created_at?: string | null
+          full_name?: string | null
+          id?: string | null
+          location?: string | null
+          role?: Database["public"]["Enums"]["user_role"] | null
+        }
+        Relationships: []
+      }
     }
     Functions: {
       get_my_phone: { Args: never; Returns: string }
@@ -1226,6 +1569,7 @@ export type Database = {
       }
     }
     Enums: {
+      agent_channel: "web" | "whatsapp"
       agent_event_type:
         | "action"
         | "recommendation"
@@ -1269,6 +1613,12 @@ export type Database = {
         | "success"
         | "help"
       forum_reaction_type: "like" | "helpful" | "insightful"
+      fulfillment_status:
+        | "pending"
+        | "confirmed"
+        | "dispatched"
+        | "delivered"
+        | "cancelled"
       listing_category:
         | "produce"
         | "livestock"
@@ -1449,6 +1799,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
+      agent_channel: ["web", "whatsapp"],
       agent_event_type: [
         "action",
         "recommendation",
@@ -1497,6 +1848,13 @@ export const Constants = {
         "help",
       ],
       forum_reaction_type: ["like", "helpful", "insightful"],
+      fulfillment_status: [
+        "pending",
+        "confirmed",
+        "dispatched",
+        "delivered",
+        "cancelled",
+      ],
       listing_category: [
         "produce",
         "livestock",

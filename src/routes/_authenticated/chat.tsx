@@ -68,12 +68,6 @@ export const Route = createFileRoute("/_authenticated/chat")({
   component: ChatPage,
 });
 
-// Helpers to query untyped new tables
-const db = supabase as unknown as {
-  from: (t: string) => ReturnType<typeof supabase.from>;
-  channel: typeof supabase.channel;
-  removeChannel: typeof supabase.removeChannel;
-};
 
 function ChatPage() {
   const { user } = useAuth();
@@ -131,17 +125,17 @@ function ChatPage() {
       if (!farmerId) return;
 
       // Look for an existing conversation (with or without listing)
-      let existingQuery = (db.from("conversations").select("id") as any)
+      const baseQuery = supabase.from("conversations").select("id")
         .eq("buyer_id", user.id)
         .eq("farmer_id", farmerId);
-      existingQuery = listingId
-        ? existingQuery.eq("listing_id", listingId)
-        : existingQuery.is("listing_id", null);
-      const { data: existing } = await existingQuery.maybeSingle();
+      const { data: existing } = await (listingId
+        ? baseQuery.eq("listing_id", listingId)
+        : baseQuery.is("listing_id", null)
+      ).maybeSingle();
 
-      let convoId = (existing as { id: string } | null)?.id;
+      let convoId = existing?.id;
       if (!convoId) {
-        const { data: created, error } = await (db
+        const { data: created, error } = await supabase
           .from("conversations")
           .insert({
             listing_id: listingId,
@@ -149,13 +143,13 @@ function ChatPage() {
             farmer_id: farmerId,
           })
           .select("id")
-          .single() as any);
+          .single();
         if (error) {
           console.error(error);
           toast.error("Could not start conversation: " + error.message);
           return;
         }
-        convoId = (created as { id: string }).id;
+        convoId = created.id;
       }
       qc.invalidateQueries({ queryKey: ["conversations"] });
       setActiveId(convoId!);
@@ -174,9 +168,9 @@ function ChatPage() {
     queryKey: ["conversations", user?.id],
     enabled: !!user,
     queryFn: async (): Promise<ConversationWithMeta[]> => {
-      const { data, error } = await (db
+      const { data, error } = await supabase
         .from("conversations")
-        .select("*") as any)
+        .select("*")
         .or(`buyer_id.eq.${user!.id},farmer_id.eq.${user!.id}`)
         .order("last_message_at", { ascending: false });
       if (error) throw error;
@@ -208,10 +202,10 @@ function ChatPage() {
             .from("profiles")
             .select("id, full_name, avatar_url")
             .in("id", otherIds),
-          (db.from("messages").select("*") as any)
+          supabase.from("messages").select("*")
             .in("conversation_id", convoIds)
             .order("created_at", { ascending: false }),
-          (db.from("messages").select("conversation_id, id") as any)
+          supabase.from("messages").select("conversation_id, id")
             .in("conversation_id", convoIds)
             .is("read_at", null)
             .neq("sender_id", user!.id),
@@ -246,7 +240,7 @@ function ChatPage() {
   // Realtime: refresh list on any new message
   useEffect(() => {
     if (!user) return;
-    const ch = db
+    const ch = supabase
       .channel(`messages-list-${user.id}`)
       .on(
         "postgres_changes",
@@ -257,7 +251,7 @@ function ChatPage() {
       )
       .subscribe();
     return () => {
-      db.removeChannel(ch);
+      supabase.removeChannel(ch);
     };
   }, [user, qc]);
 
@@ -276,7 +270,7 @@ function ChatPage() {
       user!.id === convo.buyer_id
         ? { deleted_for_buyer: true }
         : { deleted_for_farmer: true };
-    const { error } = await (db.from("conversations").update(patch) as any).eq("id", convo.id);
+    const { error } = await supabase.from("conversations").update(patch).eq("id", convo.id);
     if (error) { toast.error(error.message); return; }
     toast.success("Conversation deleted");
     qc.invalidateQueries({ queryKey: ["conversations"] });
@@ -545,9 +539,9 @@ function ChatThread({
   const messages = useQuery({
     queryKey: ["messages", convo.id],
     queryFn: async (): Promise<ChatMessage[]> => {
-      const { data, error } = await (db
+      const { data, error } = await supabase
         .from("messages")
-        .select("*") as any)
+        .select("*")
         .eq("conversation_id", convo.id)
         .order("created_at", { ascending: true });
       if (error) throw error;
@@ -557,7 +551,7 @@ function ChatThread({
 
   // Realtime per-conversation
   useEffect(() => {
-    const ch = db
+    const ch = supabase
       .channel(`messages-${convo.id}`)
       .on(
         "postgres_changes",
@@ -574,7 +568,7 @@ function ChatThread({
       )
       .subscribe();
     return () => {
-      db.removeChannel(ch);
+      supabase.removeChannel(ch);
     };
   }, [convo.id, qc]);
 
@@ -586,11 +580,8 @@ function ChatThread({
     );
     if (unread.length === 0) return;
     (async () => {
-      await (db.from("messages").update({ read_at: new Date().toISOString() }) as any)
-        .in(
-          "id",
-          unread.map((m) => m.id)
-        );
+      await supabase.from("messages").update({ read_at: new Date().toISOString() })
+        .in("id", unread.map((m) => m.id));
       qc.invalidateQueries({ queryKey: ["conversations"] });
     })();
   }, [messages.data, currentUserId, qc]);
@@ -610,17 +601,17 @@ function ChatThread({
     const patch = otherIsBuyer
       ? { deleted_for_buyer: false }
       : { deleted_for_farmer: false };
-    await (db.from("conversations").update(patch) as any).eq("id", convo.id);
+    await supabase.from("conversations").update(patch).eq("id", convo.id);
   }
 
   const sendText = useMutation({
     mutationFn: async (content: string) => {
-      const { error } = await (db.from("messages").insert({
+      const { error } = await supabase.from("messages").insert({
         conversation_id: convo.id,
         sender_id: currentUserId,
         type: "text",
         content,
-      }) as any);
+      });
       if (error) throw error;
       await resurrectForOther();
     },
@@ -635,7 +626,7 @@ function ChatThread({
       const price = Number(offerPrice);
       const qty = Number(offerQty);
       if (!price || !qty) throw new Error("Enter price and quantity");
-      const { error } = await (db.from("messages").insert({
+      const { error } = await supabase.from("messages").insert({
         conversation_id: convo.id,
         sender_id: currentUserId,
         type: "offer",
@@ -643,7 +634,7 @@ function ChatThread({
         offer_price: price,
         offer_quantity: qty,
         offer_status: "pending",
-      }) as any);
+      });
       if (error) throw error;
       await resurrectForOther();
     },
@@ -659,9 +650,9 @@ function ChatThread({
       id: string;
       status: "accepted" | "declined";
     }) => {
-      const { error } = await (db
+      const { error } = await supabase
         .from("messages")
-        .update({ offer_status: status }) as any)
+        .update({ offer_status: status })
         .eq("id", id);
       if (error) throw error;
     },
@@ -687,14 +678,14 @@ function ChatThread({
         .from("chat-media")
         .createSignedUrl(path, 60 * 60 * 24 * 365);
       if (signErr) throw signErr;
-      const { error } = await (db.from("messages").insert({
+      const { error } = await supabase.from("messages").insert({
         conversation_id: convo.id,
         sender_id: currentUserId,
         type,
         content: type === "image" ? "📷 Photo" : "🎤 Voice note",
         media_url: signed.signedUrl,
         media_duration_seconds: durationSeconds ?? null,
-      }) as any);
+      });
       if (error) throw error;
       await resurrectForOther();
     } catch (e) {
@@ -849,7 +840,7 @@ function ChatThread({
         currentUserId === convo.buyer_id
           ? { deleted_for_buyer: true }
           : { deleted_for_farmer: true };
-      const { error } = await (db.from("conversations").update(patch) as any).eq(
+      const { error } = await supabase.from("conversations").update(patch).eq(
         "id",
         convo.id
       );
@@ -1414,7 +1405,7 @@ function NewChatModal({
         setSearchError(error.message || "Could not search users");
         setResults([]);
       } else {
-        setResults((data ?? []) as any);
+        setResults((data ?? []) as Array<{ id: string; full_name: string; role: string; avatar_url: string | null }>);
       }
       setLoading(false);
     }, 200);

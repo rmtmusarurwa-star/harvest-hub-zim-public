@@ -7,7 +7,6 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import {
   CATEGORIES,
-  MOCK_LISTINGS,
   PROVINCES,
   type ListingCategory,
   type ListingRow,
@@ -64,10 +63,7 @@ function MarketplacePage() {
     },
   });
 
-  const all = useMemo<ListingRow[]>(
-    () => [...dbListings, ...MOCK_LISTINGS],
-    [dbListings],
-  );
+  const all = useMemo<ListingRow[]>(() => dbListings, [dbListings]);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
