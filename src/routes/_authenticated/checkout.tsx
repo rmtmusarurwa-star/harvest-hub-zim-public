@@ -46,8 +46,8 @@ const METHODS: {
   badge: string;
   feeText: string;
 }[] = [
-  { id: "ecocash", name: "EcoCash", desc: "EcoCash mobile money · Econet", icon: Phone, badge: "Instant", feeText: "Processing 2.5%" },
-  { id: "onemoney", name: "OneMoney", desc: "OneMoney mobile money · NetOne", icon: Phone, badge: "Instant", feeText: "Processing 2.5%" },
+  { id: "ecocash", name: "EcoCash", desc: "EcoCash mobile money · Econet", icon: Phone, badge: "Instant", feeText: "Processing 3%" },
+  { id: "onemoney", name: "OneMoney", desc: "OneMoney mobile money · NetOne", icon: Phone, badge: "Instant", feeText: "Processing 3%" },
   { id: "zipit", name: "ZIPIT / Bank Transfer", desc: "CBZ Bank · Manual confirmation", icon: Building2, badge: "1–2 hrs", feeText: "$0.50 bank fee" },
   { id: "cash_on_delivery", name: "Cash on Delivery", desc: "Pay the farmer on collection", icon: Truck, badge: "On site", feeText: "No gateway fee" },
   { id: "card", name: "Visa / Mastercard", desc: "Secure card payment via ClicknPay", icon: CreditCard, badge: "Secure", feeText: "Processing 3.5% + $0.50" },
