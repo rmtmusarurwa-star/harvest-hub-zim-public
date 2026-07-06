@@ -21,6 +21,16 @@ import {
   X,
 } from "lucide-react";
 import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
+import {
   Dialog,
   DialogContent,
   DialogHeader,
@@ -387,132 +397,100 @@ function ConversationRow({
   const lm = convo.last_message;
   const preview = lm
     ? lm.type === "offer"
-      ? `💰 Offer · $${Number(lm.offer_price ?? 0).toFixed(2)}`
+      ? `Offer · $${Number(lm.offer_price ?? 0).toFixed(2)}`
       : lm.type === "image"
-      ? "📷 Photo"
+      ? "Photo"
       : lm.type === "voice"
-      ? "🎤 Voice note"
+      ? "Voice note"
       : lm.content
     : "No messages yet";
 
-  // Swipe-to-delete (touch devices)
-  const DELETE_W = 72;
-  const rowRef = useRef<HTMLButtonElement>(null);
-  const startXRef = useRef(0);
-  const currentXRef = useRef(0); // tracks committed translateX
-  const revealedRef = useRef(false);
-
-  function applyX(x: number, animate = false) {
-    const el = rowRef.current;
-    if (!el) return;
-    el.style.transition = animate ? "transform 0.2s ease" : "none";
-    el.style.transform = `translateX(${x}px)`;
-    currentXRef.current = x;
-  }
-
-  function onTouchStart(e: React.TouchEvent) {
-    startXRef.current = e.touches[0].clientX;
-    applyX(currentXRef.current, false); // disable transition for drag
-  }
-
-  function onTouchMove(e: React.TouchEvent) {
-    const dx = e.touches[0].clientX - startXRef.current;
-    const base = revealedRef.current ? -DELETE_W : 0;
-    const next = Math.max(-DELETE_W, Math.min(0, base + dx));
-    applyX(next, false);
-  }
-
-  function onTouchEnd() {
-    const x = currentXRef.current;
-    if (x < -DELETE_W / 2) {
-      applyX(-DELETE_W, true);
-      revealedRef.current = true;
-    } else {
-      applyX(0, true);
-      revealedRef.current = false;
-    }
-  }
-
-  function handleRowClick() {
-    if (revealedRef.current) {
-      applyX(0, true);
-      revealedRef.current = false;
-      return;
-    }
-    onClick();
-  }
+  const [confirmOpen, setConfirmOpen] = useState(false);
 
   function handleDeleteClick(e: React.MouseEvent) {
     e.stopPropagation();
-    applyX(0, true);
-    revealedRef.current = false;
+    setConfirmOpen(true);
+  }
+
+  function handleConfirm() {
+    setConfirmOpen(false);
     onDelete();
   }
 
   return (
-    <div className="group relative overflow-hidden border-b border-white/5">
-      {/* Red delete panel — revealed by swipe or shown on desktop hover */}
-      <div
-        className="absolute inset-y-0 right-0 flex flex-col items-center justify-center gap-0.5 bg-rose-600 text-white"
-        style={{ width: DELETE_W }}
-      >
+    <>
+      <AlertDialog open={confirmOpen} onOpenChange={setConfirmOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Delete this conversation?</AlertDialogTitle>
+            <AlertDialogDescription>
+              This removes the thread from your inbox. The other person's messages are not
+              affected. You can start a new conversation any time.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={handleConfirm}
+              className="bg-red-950/80 text-red-200 hover:bg-red-900/80 border border-red-500/30"
+            >
+              Delete
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+
+      <div className="group relative border-b border-white/5">
         <button
-          onClick={handleDeleteClick}
-          className="flex h-full w-full flex-col items-center justify-center gap-1 text-[11px]"
-          aria-label="Delete chat"
+          onClick={onClick}
+          className={cn(
+            "relative flex w-full items-start gap-3 px-4 py-3 text-left transition-colors",
+            active ? "bg-secondary/10" : "hover:bg-white/[0.03]"
+          )}
         >
-          <Trash2 className="h-4 w-4" />
-          Delete
+          <div className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-primary font-display text-sm text-secondary ring-1 ring-secondary/30">
+            {initials(name)}
+          </div>
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center justify-between gap-2">
+              <span className="truncate text-sm text-foreground">{name}</span>
+              <span className="shrink-0 text-[10px] text-muted-foreground">
+                {formatTime(convo.last_message_at)}
+              </span>
+            </div>
+            <div className="truncate text-[11px] uppercase tracking-wide text-secondary/80">
+              {title}
+            </div>
+            <div className="flex items-center justify-between gap-2">
+              <p className="truncate text-xs text-muted-foreground">{preview}</p>
+              {convo.unread_count > 0 && (
+                <span className="grid h-4 min-w-4 place-items-center rounded-full bg-accent px-1 text-[10px] font-medium text-background">
+                  {convo.unread_count}
+                </span>
+              )}
+            </div>
+          </div>
+
+          {/* Compact delete — hover on desktop, always visible (small) on mobile */}
+          <button
+            onClick={handleDeleteClick}
+            aria-label="Delete conversation"
+            title="Delete conversation"
+            className={cn(
+              "ml-1 inline-flex h-9 w-9 shrink-0 items-center justify-center self-center rounded-lg",
+              "border border-red-500/20 bg-red-950/30 text-red-300",
+              "transition hover:bg-red-900/40 hover:text-red-200",
+              // desktop: reveal on row hover/focus
+              "opacity-0 focus:opacity-100 group-hover:opacity-100",
+              // mobile: always show but small
+              "max-lg:opacity-40 max-lg:group-hover:opacity-100"
+            )}
+          >
+            <Trash2 className="h-3.5 w-3.5" />
+          </button>
         </button>
       </div>
-
-      {/* Sliding row */}
-      <button
-        ref={rowRef}
-        onClick={handleRowClick}
-        onTouchStart={onTouchStart}
-        onTouchMove={onTouchMove}
-        onTouchEnd={onTouchEnd}
-        className={cn(
-          "relative flex w-full items-start gap-3 px-4 py-3 text-left",
-          // Desktop bg — needs to cover the red panel behind it
-          "bg-[hsl(var(--background))]",
-          active ? "bg-secondary/10" : "hover:bg-white/[0.03]"
-        )}
-      >
-        <div className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-primary text-secondary font-display text-sm ring-1 ring-secondary/30">
-          {initials(name)}
-        </div>
-        <div className="min-w-0 flex-1">
-          <div className="flex items-center justify-between gap-2">
-            <span className="truncate text-sm text-foreground">{name}</span>
-            <span className="shrink-0 text-[10px] text-muted-foreground">
-              {formatTime(convo.last_message_at)}
-            </span>
-          </div>
-          <div className="truncate text-[11px] uppercase tracking-wide text-secondary/80">
-            {title}
-          </div>
-          <div className="flex items-center justify-between gap-2">
-            <p className="truncate text-xs text-muted-foreground">{preview}</p>
-            {convo.unread_count > 0 && (
-              <span className="grid h-4 min-w-4 place-items-center rounded-full bg-accent px-1 text-[10px] font-medium text-background">
-                {convo.unread_count}
-              </span>
-            )}
-          </div>
-        </div>
-
-        {/* Desktop-only hover trash icon */}
-        <button
-          onClick={handleDeleteClick}
-          aria-label="Delete chat"
-          className="ml-1 hidden shrink-0 self-center rounded-md p-1 text-muted-foreground opacity-0 transition hover:bg-rose-500/15 hover:text-rose-400 group-hover:opacity-100 lg:grid lg:place-items-center"
-        >
-          <Trash2 className="h-3.5 w-3.5" />
-        </button>
-      </button>
-    </div>
+    </>
   );
 }
 
@@ -555,6 +533,7 @@ function ChatThread({
   const scrollerRef = useRef<HTMLDivElement>(null);
   const [draft, setDraft] = useState("");
   const [showOffer, setShowOffer] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
   const [offerPrice, setOfferPrice] = useState<string>(
     convo.listing ? String(convo.listing.price) : ""
   );
@@ -907,6 +886,26 @@ function ChatThread({
 
 
   return (
+    <>
+    <AlertDialog open={confirmDelete} onOpenChange={setConfirmDelete}>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>Delete this conversation?</AlertDialogTitle>
+          <AlertDialogDescription>
+            This removes the thread from your inbox. The other person's messages are not affected.
+          </AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogAction
+            onClick={() => { setConfirmDelete(false); deleteConvo.mutate(); }}
+            className="bg-red-950/80 text-red-200 hover:bg-red-900/80 border border-red-500/30"
+          >
+            Delete
+          </AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
     <div className="flex h-full flex-col">
       {/* Header */}
       <div className="flex items-center gap-3 border-b border-white/5 bg-black/20 px-4 py-3">
@@ -948,12 +947,8 @@ function ChatThread({
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
             <DropdownMenuItem
-              onClick={() => {
-                if (confirm("Delete this conversation? It will be removed from your inbox.")) {
-                  deleteConvo.mutate();
-                }
-              }}
-              className="text-rose-300 focus:text-rose-200"
+              onClick={() => setConfirmDelete(true)}
+              className="text-red-300 focus:text-red-200"
             >
               <Trash2 className="mr-2 h-4 w-4" /> Delete chat
             </DropdownMenuItem>
@@ -1205,6 +1200,7 @@ function ChatThread({
         )}
       </form>
     </div>
+    </>
   );
 }
 
