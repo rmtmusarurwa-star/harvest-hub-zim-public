@@ -1,11 +1,12 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Loader2 } from "lucide-react";
+import { ImagePlus, Loader2, X } from "lucide-react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { z } from "zod";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth-context";
+import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -44,6 +45,8 @@ const BLANK = {
   delivery_available: false,
 };
 
+const MAX_IMAGE_BYTES = 5 * 1024 * 1024; // 5 MB
+
 export function PostListingModal({
   open,
   onClose,
@@ -60,7 +63,20 @@ export function PostListingModal({
 
   const [form, setForm] = useState(BLANK);
 
-  // Pre-fill when switching into edit mode
+  // ── Image state ────────────────────────────────────────────────────────────
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [imageFile, setImageFile] = useState<File | null>(null);
+  const [imagePreview, setImagePreview] = useState<string | null>(null); // object URL
+  const [currentImageUrl, setCurrentImageUrl] = useState<string | null>(null); // existing URL (edit)
+
+  // Revoke object URL when preview changes to avoid memory leaks
+  useEffect(() => {
+    return () => {
+      if (imagePreview) URL.revokeObjectURL(imagePreview);
+    };
+  }, [imagePreview]);
+
+  // Pre-fill when switching into edit mode; reset when opening a new listing
   useEffect(() => {
     if (listing) {
       setForm({
@@ -74,11 +90,51 @@ export function PostListingModal({
         province: listing.province || "Harare",
         delivery_available: listing.delivery_available ?? false,
       });
+      setCurrentImageUrl(listing.image_url ?? null);
     } else {
       setForm(BLANK);
+      setCurrentImageUrl(null);
     }
+    setImageFile(null);
+    setImagePreview(null);
+    if (fileInputRef.current) fileInputRef.current.value = "";
   }, [listing, open]);
 
+  // ── Image handlers ─────────────────────────────────────────────────────────
+  function handleImageChange(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (file.size > MAX_IMAGE_BYTES) {
+      toast.error("Image must be under 5 MB");
+      return;
+    }
+    if (imagePreview) URL.revokeObjectURL(imagePreview);
+    setImageFile(file);
+    setImagePreview(URL.createObjectURL(file));
+  }
+
+  function clearImage(e?: React.MouseEvent) {
+    e?.stopPropagation();
+    if (imagePreview) URL.revokeObjectURL(imagePreview);
+    setImageFile(null);
+    setImagePreview(null);
+    setCurrentImageUrl(null);
+    if (fileInputRef.current) fileInputRef.current.value = "";
+  }
+
+  // ── Upload helper ──────────────────────────────────────────────────────────
+  async function uploadImage(): Promise<string | null> {
+    if (!imageFile || !user) return currentImageUrl;
+    const ext = imageFile.name.split(".").pop() ?? "jpg";
+    const path = `${user.id}/${Date.now()}.${ext}`;
+    const { error } = await supabase.storage
+      .from("listing-images")
+      .upload(path, imageFile, { upsert: true });
+    if (error) throw new Error(`Image upload failed: ${error.message}`);
+    return supabase.storage.from("listing-images").getPublicUrl(path).data.publicUrl;
+  }
+
+  // ── Mutation ───────────────────────────────────────────────────────────────
   const mut = useMutation({
     mutationFn: async () => {
       if (!user) throw new Error("You must be signed in.");
@@ -92,15 +148,17 @@ export function PostListingModal({
         quantity: qtyNum,
         province: form.province || "Harare",
       });
+      const image_url = await uploadImage();
       if (isEdit) {
         const { error } = await supabase
           .from("listings")
-          .update(parsed)
+          .update({ ...parsed, image_url })
           .eq("id", listing!.id);
         if (error) throw error;
       } else {
         const { error } = await supabase.from("listings").insert({
           ...parsed,
+          image_url,
           farmer_id: user.id,
         });
         if (error) throw error;
@@ -118,6 +176,8 @@ export function PostListingModal({
       toast.error(msg);
     },
   });
+
+  const displayImage = imagePreview ?? currentImageUrl;
 
   return (
     <AnimatePresence>
@@ -160,6 +220,61 @@ export function PostListingModal({
               }}
               className="space-y-4 p-5"
             >
+              {/* ── Photo upload ─────────────────────────────────────────── */}
+              <div className="space-y-1.5">
+                <Label>
+                  Photo{" "}
+                  <span className="font-normal text-muted-foreground">(optional)</span>
+                </Label>
+                <div
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => fileInputRef.current?.click()}
+                  onKeyDown={(e) => e.key === "Enter" && fileInputRef.current?.click()}
+                  className={cn(
+                    "relative flex h-40 cursor-pointer flex-col items-center justify-center overflow-hidden rounded-xl border-2 border-dashed transition",
+                    displayImage
+                      ? "border-secondary/40"
+                      : "border-white/10 bg-white/[0.02] hover:border-white/20 hover:bg-white/[0.04]",
+                  )}
+                >
+                  {displayImage ? (
+                    <>
+                      <img
+                        src={displayImage}
+                        alt="Listing preview"
+                        className="h-full w-full object-cover"
+                      />
+                      <button
+                        type="button"
+                        onClick={clearImage}
+                        className="absolute right-2 top-2 grid h-6 w-6 place-items-center rounded-full bg-black/70 text-white backdrop-blur hover:bg-black/90"
+                        aria-label="Remove image"
+                      >
+                        <X className="h-3.5 w-3.5" />
+                      </button>
+                      <div className="absolute bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-black/60 px-3 py-0.5 text-[10px] text-white/70 backdrop-blur">
+                        Click to change photo
+                      </div>
+                    </>
+                  ) : (
+                    <div className="flex flex-col items-center gap-2 text-muted-foreground">
+                      <ImagePlus className="h-8 w-8 opacity-60" />
+                      <span className="text-xs font-medium">Click to add a photo</span>
+                      <span className="text-[10px] opacity-60">JPG, PNG, WebP · max 5 MB</span>
+                    </div>
+                  )}
+                </div>
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  className="sr-only"
+                  onChange={handleImageChange}
+                />
+              </div>
+
+              {/* ── Title ────────────────────────────────────────────────── */}
               <div className="space-y-1.5">
                 <Label htmlFor="title">Title</Label>
                 <Input
