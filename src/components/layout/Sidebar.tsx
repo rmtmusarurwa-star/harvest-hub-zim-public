@@ -20,10 +20,12 @@ import {
   X,
   LogOut,
   ClipboardList,
+  Leaf,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ROLE_LABEL, useAuth } from "@/lib/auth-context";
 import { useIsAdmin } from "@/lib/use-is-admin";
+import { useTobaccoProfile } from "@/lib/tobacco";
 import { Wordmark } from "@/components/brand/Wordmark";
 
 export const NAV_ITEMS = [
@@ -44,6 +46,16 @@ export const NAV_ITEMS = [
 ] as const;
 
 const ADMIN_ITEM = { to: "/admin", label: "Admin", icon: Shield } as const;
+const ADMIN_TOBACCO_ITEM = {
+  to: "/admin/tobacco",
+  label: "Tobacco Admin",
+  icon: Leaf,
+} as const;
+const TOBACCO_ITEM = {
+  to: "/dashboard/tobacco",
+  label: "Tobacco Trade",
+  icon: Leaf,
+} as const;
 
 type Props = {
   mobileOpen: boolean;
@@ -55,7 +67,13 @@ export function Sidebar({ mobileOpen, onCloseMobile }: Props) {
   const navigate = useNavigate();
   const { profile, user, signOut } = useAuth();
   const { isAdmin } = useIsAdmin();
-  const navItems = isAdmin ? [...NAV_ITEMS, ADMIN_ITEM] : NAV_ITEMS;
+  const { data: tobaccoProfile } = useTobaccoProfile();
+  const navItems = [
+    ...NAV_ITEMS.slice(0, 2),
+    ...(tobaccoProfile ? [TOBACCO_ITEM] : []),
+    ...NAV_ITEMS.slice(2),
+    ...(isAdmin ? [ADMIN_ITEM, ADMIN_TOBACCO_ITEM] : []),
+  ];
 
   const displayName =
     profile?.full_name?.trim() || user?.email?.split("@")[0] || "Account";
@@ -75,15 +93,19 @@ export function Sidebar({ mobileOpen, onCloseMobile }: Props) {
   }
 
   const content = (
-    <div className="flex h-full flex-col gap-6 p-5">
+    <div className="flex h-full flex-col gap-4 p-4">
       <Link
         to="/"
         onClick={onCloseMobile}
-        className="flex items-center gap-3 px-2 py-1"
+        className="premium-card flex items-center gap-3 px-3 py-3"
         aria-label="Harvest Hub home"
       >
         <Wordmark size={42} showTagline />
       </Link>
+
+      <div className="px-2 text-[10px] uppercase tracking-[0.24em] text-muted-foreground">
+        Operations
+      </div>
 
       <nav className="flex-1 space-y-1 overflow-y-auto pr-1">
         {navItems.map(({ to, label, icon: Icon }) => {
@@ -95,16 +117,16 @@ export function Sidebar({ mobileOpen, onCloseMobile }: Props) {
               to={to}
               onClick={onCloseMobile}
               className={cn(
-                "group relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors",
+                "group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors",
                 active
                   ? "text-secondary"
-                  : "text-foreground/75 hover:text-foreground hover:bg-white/[0.03]"
+                  : "text-foreground/68 hover:bg-white/[0.045] hover:text-foreground"
               )}
             >
               {active && (
                 <motion.span
                   layoutId="sidebar-active"
-                  className="absolute inset-0 rounded-lg bg-secondary/10 ring-1 ring-secondary/25"
+                  className="absolute inset-0 rounded-xl bg-secondary/10 shadow-[0_10px_28px_-20px_rgba(201,168,76,0.7)] ring-1 ring-secondary/25"
                   transition={{ type: "spring", stiffness: 500, damping: 40 }}
                 />
               )}
@@ -115,12 +137,12 @@ export function Sidebar({ mobileOpen, onCloseMobile }: Props) {
         })}
       </nav>
 
-      <div className="rounded-xl border border-white/5 bg-white/[0.02] p-3">
+      <div className="ops-panel rounded-2xl p-3">
         <Link
           to="/profile/$userId"
           params={{ userId: user?.id ?? "" }}
           onClick={onCloseMobile}
-          className="flex items-center gap-3 rounded-lg p-1 -m-1 hover:bg-white/[0.03] transition"
+          className="-m-1 flex items-center gap-3 rounded-xl p-1 transition hover:bg-white/[0.045]"
         >
           {profile?.avatar_url ? (
             <img
@@ -141,9 +163,10 @@ export function Sidebar({ mobileOpen, onCloseMobile }: Props) {
           </div>
           <UserCircle className="h-4 w-4 text-muted-foreground" />
         </Link>
+        <div className="ops-divider my-3 h-px" />
         <button
           onClick={handleLogout}
-          className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg border border-white/10 bg-white/[0.02] px-3 py-2 text-xs text-foreground/80 transition hover:border-white/20 hover:bg-white/[0.05] hover:text-foreground"
+          className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.025] px-3 py-2 text-xs text-foreground/80 transition hover:border-white/20 hover:bg-white/[0.05] hover:text-foreground"
         >
           <LogOut className="h-3.5 w-3.5" />
           Sign out
@@ -156,7 +179,9 @@ export function Sidebar({ mobileOpen, onCloseMobile }: Props) {
     <>
       {/* Desktop */}
       <aside className="hidden lg:block fixed inset-y-0 left-0 w-72 z-40">
-        <div className="glass-strong h-full rounded-r-2xl">{content}</div>
+        <div className="glass-strong h-full rounded-r-[28px] border-r-secondary/10">
+          {content}
+        </div>
       </aside>
 
       {/* Mobile drawer */}
@@ -174,7 +199,7 @@ export function Sidebar({ mobileOpen, onCloseMobile }: Props) {
           initial={false}
           animate={{ x: mobileOpen ? 0 : "-100%" }}
           transition={{ type: "spring", stiffness: 400, damping: 40 }}
-          className="glass-strong absolute inset-y-0 left-0 w-72 rounded-r-2xl"
+          className="glass-strong absolute inset-y-0 left-0 w-72 rounded-r-[28px]"
         >
           <button
             onClick={onCloseMobile}

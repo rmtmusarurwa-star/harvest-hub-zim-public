@@ -1,4 +1,4 @@
-import { Menu, ShoppingCart } from "lucide-react";
+import { Globe2, Menu, ShoppingCart } from "lucide-react";
 import { NotificationsBell } from "./NotificationsBell";
 import { GlobalSearch } from "./GlobalSearch";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -25,7 +25,7 @@ export function Topbar({ onOpenMobile }: Props) {
 
   return (
     <header className="sticky top-0 z-30">
-      <div className="glass mx-3 mt-3 flex items-center gap-3 rounded-2xl px-3 py-2.5 lg:mx-6 lg:mt-5 lg:px-5 lg:py-3">
+      <div className="ops-panel mx-3 mt-3 flex items-center gap-3 rounded-2xl px-3 py-2.5 backdrop-blur-2xl lg:mx-7 lg:mt-5 lg:px-5 lg:py-3">
         <button
           onClick={onOpenMobile}
           className="lg:hidden grid h-9 w-9 place-items-center rounded-lg text-foreground/80 hover:bg-white/5 hover:text-foreground"
@@ -40,6 +40,12 @@ export function Topbar({ onOpenMobile }: Props) {
 
         <GlobalSearch />
 
+        <div className="hidden items-center gap-2 rounded-xl border border-secondary/15 bg-secondary/10 px-3 py-2 text-xs text-secondary lg:flex">
+          <Globe2 className="h-3.5 w-3.5" />
+          <span className="text-[10px] uppercase tracking-[0.18em]">
+            Zimbabwe
+          </span>
+        </div>
 
         <button
           onClick={open}

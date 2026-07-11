@@ -45,27 +45,29 @@ function Stat({
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay }}
-      className="glass relative overflow-hidden rounded-2xl p-5"
+      className="premium-card relative min-h-[154px] overflow-hidden p-5"
     >
       <div className="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-secondary/10 blur-2xl" />
       <div className="flex items-start justify-between">
         <span className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
           {label}
         </span>
-        <Icon className="h-4 w-4 text-secondary" />
+        <span className="grid h-9 w-9 place-items-center rounded-xl bg-secondary/10 text-secondary">
+          <Icon className="h-4 w-4" />
+        </span>
       </div>
       <div className="mt-3 flex items-baseline gap-1">
         {loading ? (
           <span className="h-9 w-20 animate-pulse rounded-lg bg-white/5" />
         ) : (
-          <span className="font-display text-3xl text-foreground">
+          <span className="font-display text-4xl text-foreground">
             {prefix}
             {n.toLocaleString()}
             {suffix}
           </span>
         )}
       </div>
-      <div className="mt-2 flex items-center gap-2">
+      <div className="mt-4 flex items-center gap-2 border-t border-white/5 pt-3">
         <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
         <span className="text-xs text-muted-foreground">{sublabel}</span>
       </div>

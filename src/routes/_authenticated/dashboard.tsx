@@ -31,7 +31,7 @@ function DashboardPage() {
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4 }}
-        className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between"
+        className="premium-section flex flex-col gap-4 p-5 sm:flex-row sm:items-end sm:justify-between lg:p-6"
       >
         <div>
           <div className="mb-2 flex items-center gap-2">
@@ -57,9 +57,11 @@ function DashboardPage() {
       <CommandBar />
       <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
         <FinancialSummaryCard />
-        <div className="glass rounded-2xl border border-white/5 p-5">
+        <div className="premium-card p-5">
           <div className="mb-3 flex items-center gap-2">
-            <Receipt className="h-4 w-4 text-secondary" />
+            <span className="grid h-9 w-9 place-items-center rounded-xl bg-secondary/10 text-secondary">
+              <Receipt className="h-4 w-4" />
+            </span>
             <span className="text-sm font-semibold">Trade Control</span>
           </div>
           <p className="text-sm leading-relaxed text-muted-foreground">

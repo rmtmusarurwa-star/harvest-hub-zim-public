@@ -15,7 +15,7 @@ export function QuickActions() {
         <Link
           key={a.label}
           to={a.to as "/marketplace"}
-          className={`group glass flex items-center gap-3 rounded-2xl p-4 transition hover:border-secondary/30 ${
+          className={`group premium-card flex min-h-[92px] items-center gap-3 p-4 transition hover:-translate-y-0.5 hover:border-secondary/30 ${
             a.primary ? "ring-1 ring-secondary/30" : ""
           }`}
         >
@@ -28,7 +28,10 @@ export function QuickActions() {
           >
             <a.icon className="h-5 w-5" />
           </div>
-          <div className="text-sm text-foreground">{a.label}</div>
+          <div>
+            <div className="text-sm text-foreground">{a.label}</div>
+            <div className="mt-0.5 text-xs text-muted-foreground">Open workflow</div>
+          </div>
         </Link>
       ))}
     </div>

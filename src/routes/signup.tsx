@@ -23,6 +23,14 @@ import { CinematicBackground } from "@/components/landing/CinematicBackground";
 import { Wordmark } from "@/components/brand/Wordmark";
 import { useAuth, type AppRole } from "@/lib/auth-context";
 import { cn } from "@/lib/utils";
+import {
+  CURRENT_SEASON,
+  TOBACCO_ROLE_DESCRIPTION,
+  TOBACCO_ROLE_LABEL,
+  ZW_PROVINCES,
+  type TobaccoRole,
+} from "@/lib/tobacco";
+import { Leaf } from "lucide-react";
 
 const schema = z.object({
   full_name: z.string().trim().min(2, "Enter your full name").max(80),
@@ -69,6 +77,15 @@ function SignupPage() {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [role, setRole] = useState<AppRole>("farmer");
+  const [tobaccoTrader, setTobaccoTrader] = useState(false);
+  const [tobaccoRole, setTobaccoRole] = useState<TobaccoRole>("grower_seller");
+  const [tEntity, setTEntity] = useState<"individual" | "company">("individual");
+  const [tLegalName, setTLegalName] = useState("");
+  const [tBusinessName, setTBusinessName] = useState("");
+  const [tTimb, setTTimb] = useState("");
+  const [tProvince, setTProvince] = useState("");
+  const [tContracted, setTContracted] = useState(false);
+  const [tContractor, setTContractor] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [info, setInfo] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -95,6 +112,19 @@ function SignupPage() {
         data: {
           full_name: parsed.data.full_name,
           role: parsed.data.role,
+          ...(tobaccoTrader
+            ? {
+                tobacco_role: tobaccoRole,
+                tobacco_entity_type: tEntity,
+                tobacco_legal_name: tLegalName.trim(),
+                tobacco_business_name: tBusinessName.trim(),
+                tobacco_timb_number: tTimb.trim(),
+                tobacco_province: tProvince,
+                tobacco_contracted: tContracted,
+                tobacco_contractor_name: tContractor.trim(),
+                tobacco_crop_season: CURRENT_SEASON,
+              }
+            : {}),
         },
       },
     });
@@ -104,7 +134,7 @@ function SignupPage() {
       return;
     }
     if (data.session) {
-      navigate({ to: "/dashboard" });
+      navigate({ to: tobaccoTrader ? "/dashboard/tobacco" : "/dashboard" });
     } else {
       setInfo("Check your inbox to confirm your email, then sign in.");
     }
@@ -245,6 +275,186 @@ function SignupPage() {
                     {selectedMarketing.text}
                   </p>
                 </div>
+
+                {/* Tobacco Trader add-on */}
+                <button
+                  type="button"
+                  onClick={() => setTobaccoTrader((v) => !v)}
+                  aria-pressed={tobaccoTrader}
+                  className={cn(
+                    "mt-3 flex w-full items-start gap-3 rounded-2xl border px-3 py-3 text-left transition",
+                    tobaccoTrader
+                      ? "border-secondary/60 bg-secondary/10 shadow-[0_0_24px_rgba(201,168,76,0.08)]"
+                      : "border-white/10 bg-white/[0.035] hover:border-white/20 hover:bg-white/[0.055]"
+                  )}
+                >
+                  <div
+                    className={cn(
+                      "grid h-9 w-9 shrink-0 place-items-center rounded-xl",
+                      tobaccoTrader ? "bg-secondary/20 text-secondary" : "bg-white/5 text-muted-foreground"
+                    )}
+                  >
+                    <Leaf className="h-4 w-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2 text-sm font-medium text-foreground">
+                      Tobacco Trader
+                      <span className="rounded-full border border-secondary/30 bg-secondary/10 px-2 py-0.5 text-[9px] uppercase tracking-[0.14em] text-secondary">
+                        Verified marketplace
+                      </span>
+                    </div>
+                    <div className="text-[11px] leading-snug text-muted-foreground">
+                      Buy, sell, transport or manage tobacco through Harvest Hub's verified tobacco marketplace.
+                    </div>
+                  </div>
+                </button>
+
+                {tobaccoTrader && (
+                  <motion.div
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: "auto" }}
+                    className="mt-3 space-y-4 overflow-hidden rounded-2xl border border-secondary/20 bg-secondary/[0.06] p-4"
+                  >
+                    <div>
+                      <FieldLabel>How do you operate in tobacco?</FieldLabel>
+                      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                        {(Object.keys(TOBACCO_ROLE_LABEL) as TobaccoRole[]).map((value) => {
+                          const active = tobaccoRole === value;
+                          return (
+                            <button
+                              key={value}
+                              type="button"
+                              onClick={() => setTobaccoRole(value)}
+                              className={cn(
+                                "rounded-xl border px-3 py-2 text-left transition",
+                                active
+                                  ? "border-secondary/60 bg-secondary/15"
+                                  : "border-white/10 bg-white/[0.03] hover:border-white/20"
+                              )}
+                            >
+                              <div className="text-xs font-medium text-foreground">
+                                {TOBACCO_ROLE_LABEL[value]}
+                              </div>
+                              <div className="text-[10px] leading-snug text-muted-foreground">
+                                {TOBACCO_ROLE_DESCRIPTION[value]}
+                              </div>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      <div>
+                        <FieldLabel>Operating as</FieldLabel>
+                        <div className="flex gap-2">
+                          {(["individual", "company"] as const).map((v) => (
+                            <button
+                              key={v}
+                              type="button"
+                              onClick={() => setTEntity(v)}
+                              className={cn(
+                                "flex-1 rounded-xl border px-3 py-2 text-xs capitalize transition",
+                                tEntity === v
+                                  ? "border-secondary/60 bg-secondary/15 text-foreground"
+                                  : "border-white/10 bg-white/[0.03] text-muted-foreground hover:border-white/20"
+                              )}
+                            >
+                              {v}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                      <div>
+                        <FieldLabel>Province</FieldLabel>
+                        <select
+                          value={tProvince}
+                          onChange={(e) => setTProvince(e.target.value)}
+                          className={inputCls + " h-[38px] rounded-xl px-3 text-xs"}
+                        >
+                          <option value="">Select province</option>
+                          {ZW_PROVINCES.map((p) => (
+                            <option key={p} value={p}>{p}</option>
+                          ))}
+                        </select>
+                      </div>
+                    </div>
+
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      <div>
+                        <FieldLabel>Legal name</FieldLabel>
+                        <input
+                          value={tLegalName}
+                          onChange={(e) => setTLegalName(e.target.value)}
+                          placeholder="As on your ID or registration"
+                          className={inputCls + " h-[38px] rounded-xl px-3 text-xs"}
+                        />
+                      </div>
+                      {tEntity === "company" ? (
+                        <div>
+                          <FieldLabel>Business name</FieldLabel>
+                          <input
+                            value={tBusinessName}
+                            onChange={(e) => setTBusinessName(e.target.value)}
+                            placeholder="Trading name"
+                            className={inputCls + " h-[38px] rounded-xl px-3 text-xs"}
+                          />
+                        </div>
+                      ) : (
+                        <div>
+                          <FieldLabel>TIMB number (optional)</FieldLabel>
+                          <input
+                            value={tTimb}
+                            onChange={(e) => setTTimb(e.target.value)}
+                            placeholder="Registration or licence no."
+                            className={inputCls + " h-[38px] rounded-xl px-3 text-xs"}
+                          />
+                        </div>
+                      )}
+                    </div>
+
+                    {(tobaccoRole === "grower_seller" || tobaccoRole === "buyer_seller") && (
+                      <div className="grid gap-3 sm:grid-cols-2">
+                        <div>
+                          <FieldLabel>Contract status</FieldLabel>
+                          <div className="flex gap-2">
+                            {([false, true] as const).map((v) => (
+                              <button
+                                key={String(v)}
+                                type="button"
+                                onClick={() => setTContracted(v)}
+                                className={cn(
+                                  "flex-1 rounded-xl border px-3 py-2 text-xs transition",
+                                  tContracted === v
+                                    ? "border-secondary/60 bg-secondary/15 text-foreground"
+                                    : "border-white/10 bg-white/[0.03] text-muted-foreground hover:border-white/20"
+                                )}
+                              >
+                                {v ? "Contracted" : "Independent"}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                        {tContracted && (
+                          <div>
+                            <FieldLabel>Contractor name</FieldLabel>
+                            <input
+                              value={tContractor}
+                              onChange={(e) => setTContractor(e.target.value)}
+                              placeholder="Your contractor"
+                              className={inputCls + " h-[38px] rounded-xl px-3 text-xs"}
+                            />
+                          </div>
+                        )}
+                      </div>
+                    )}
+
+                    <p className="text-[10px] leading-relaxed text-muted-foreground">
+                      You can create your account now and complete verification documents later
+                      from your Tobacco Trader dashboard. Season: {CURRENT_SEASON}.
+                    </p>
+                  </motion.div>
+                )}
               </motion.div>
 
               <motion.div variants={fieldVariants}>

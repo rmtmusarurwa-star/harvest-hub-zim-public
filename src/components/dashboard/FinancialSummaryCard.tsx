@@ -168,7 +168,7 @@ export function FinancialSummaryCard() {
 
   if (loading) {
     return (
-      <div className="glass rounded-2xl p-5 flex items-center gap-3 text-muted-foreground text-sm">
+      <div className="premium-card flex items-center gap-3 p-5 text-sm text-muted-foreground">
         <Loader2 className="h-4 w-4 animate-spin" />
         Loading balances…
       </div>
@@ -180,7 +180,7 @@ export function FinancialSummaryCard() {
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4 }}
-      className="glass rounded-2xl border border-white/5 overflow-hidden"
+      className="premium-card overflow-hidden"
     >
       {/* Header */}
       <div className="flex items-center justify-between px-5 pt-5 pb-4 border-b border-white/5">

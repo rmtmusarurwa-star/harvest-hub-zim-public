@@ -27,12 +27,14 @@ import { Route as AuthenticatedCheckoutRouteImport } from './routes/_authenticat
 import { Route as AuthenticatedChatRouteImport } from './routes/_authenticated/chat'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedTransportIndexRouteImport } from './routes/_authenticated/transport/index'
+import { Route as AuthenticatedTobaccoIndexRouteImport } from './routes/_authenticated/tobacco.index'
 import { Route as AuthenticatedShopsIndexRouteImport } from './routes/_authenticated/shops/index'
 import { Route as AuthenticatedOrdersIndexRouteImport } from './routes/_authenticated/orders/index'
 import { Route as AuthenticatedMarketplaceIndexRouteImport } from './routes/_authenticated/marketplace/index'
 import { Route as AuthenticatedFarmersIndexRouteImport } from './routes/_authenticated/farmers/index'
 import { Route as AuthenticatedEquipmentIndexRouteImport } from './routes/_authenticated/equipment/index'
 import { Route as AuthenticatedTransportVehicleIdRouteImport } from './routes/_authenticated/transport/$vehicleId'
+import { Route as AuthenticatedTobaccoListingIdRouteImport } from './routes/_authenticated/tobacco.$listingId'
 import { Route as AuthenticatedShopsSetupRouteImport } from './routes/_authenticated/shops/setup'
 import { Route as AuthenticatedShopsManageRouteImport } from './routes/_authenticated/shops/manage'
 import { Route as AuthenticatedShopsShopIdRouteImport } from './routes/_authenticated/shops/$shopId'
@@ -44,6 +46,13 @@ import { Route as AuthenticatedFarmersFarmerIdRouteImport } from './routes/_auth
 import { Route as AuthenticatedEquipmentEquipmentIdRouteImport } from './routes/_authenticated/equipment/$equipmentId'
 import { Route as AuthenticatedCommunityPostIdRouteImport } from './routes/_authenticated/community.$postId'
 import { Route as AuthenticatedCheckoutConfirmationRouteImport } from './routes/_authenticated/checkout.confirmation'
+import { Route as AuthenticatedAdminTobaccoRouteImport } from './routes/_authenticated/admin_.tobacco'
+import { Route as AuthenticatedDashboardTobaccoIndexRouteImport } from './routes/_authenticated/dashboard_.tobacco.index'
+import { Route as AuthenticatedDashboardTobaccoVerificationRouteImport } from './routes/_authenticated/dashboard_.tobacco.verification'
+import { Route as AuthenticatedDashboardTobaccoTradesRouteImport } from './routes/_authenticated/dashboard_.tobacco.trades'
+import { Route as AuthenticatedDashboardTobaccoOffersRouteImport } from './routes/_authenticated/dashboard_.tobacco.offers'
+import { Route as AuthenticatedDashboardTobaccoListingsRouteImport } from './routes/_authenticated/dashboard_.tobacco.listings'
+import { Route as AuthenticatedDashboardTobaccoCreateListingRouteImport } from './routes/_authenticated/dashboard_.tobacco.create-listing'
 
 const SignupRoute = SignupRouteImport.update({
   id: '/signup',
@@ -137,6 +146,12 @@ const AuthenticatedTransportIndexRoute =
     path: '/transport/',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
+const AuthenticatedTobaccoIndexRoute =
+  AuthenticatedTobaccoIndexRouteImport.update({
+    id: '/tobacco/',
+    path: '/tobacco/',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
 const AuthenticatedShopsIndexRoute = AuthenticatedShopsIndexRouteImport.update({
   id: '/shops/',
   path: '/shops/',
@@ -170,6 +185,12 @@ const AuthenticatedTransportVehicleIdRoute =
   AuthenticatedTransportVehicleIdRouteImport.update({
     id: '/transport/$vehicleId',
     path: '/transport/$vehicleId',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedTobaccoListingIdRoute =
+  AuthenticatedTobaccoListingIdRouteImport.update({
+    id: '/tobacco/$listingId',
+    path: '/tobacco/$listingId',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
 const AuthenticatedShopsSetupRoute = AuthenticatedShopsSetupRouteImport.update({
@@ -237,6 +258,48 @@ const AuthenticatedCheckoutConfirmationRoute =
     path: '/confirmation',
     getParentRoute: () => AuthenticatedCheckoutRoute,
   } as any)
+const AuthenticatedAdminTobaccoRoute =
+  AuthenticatedAdminTobaccoRouteImport.update({
+    id: '/admin_/tobacco',
+    path: '/admin/tobacco',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedDashboardTobaccoIndexRoute =
+  AuthenticatedDashboardTobaccoIndexRouteImport.update({
+    id: '/dashboard_/tobacco/',
+    path: '/dashboard/tobacco/',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedDashboardTobaccoVerificationRoute =
+  AuthenticatedDashboardTobaccoVerificationRouteImport.update({
+    id: '/dashboard_/tobacco/verification',
+    path: '/dashboard/tobacco/verification',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedDashboardTobaccoTradesRoute =
+  AuthenticatedDashboardTobaccoTradesRouteImport.update({
+    id: '/dashboard_/tobacco/trades',
+    path: '/dashboard/tobacco/trades',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedDashboardTobaccoOffersRoute =
+  AuthenticatedDashboardTobaccoOffersRouteImport.update({
+    id: '/dashboard_/tobacco/offers',
+    path: '/dashboard/tobacco/offers',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedDashboardTobaccoListingsRoute =
+  AuthenticatedDashboardTobaccoListingsRouteImport.update({
+    id: '/dashboard_/tobacco/listings',
+    path: '/dashboard/tobacco/listings',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedDashboardTobaccoCreateListingRoute =
+  AuthenticatedDashboardTobaccoCreateListingRouteImport.update({
+    id: '/dashboard_/tobacco/create-listing',
+    path: '/dashboard/tobacco/create-listing',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AuthenticatedIndexRoute
@@ -255,6 +318,7 @@ export interface FileRoutesByFullPath {
   '/receipts': typeof AuthenticatedReceiptsRoute
   '/settings': typeof AuthenticatedSettingsRoute
   '/checkout/payment-return': typeof CheckoutPaymentReturnRoute
+  '/admin/tobacco': typeof AuthenticatedAdminTobaccoRoute
   '/checkout/confirmation': typeof AuthenticatedCheckoutConfirmationRoute
   '/community/$postId': typeof AuthenticatedCommunityPostIdRoute
   '/equipment/$equipmentId': typeof AuthenticatedEquipmentEquipmentIdRoute
@@ -266,13 +330,21 @@ export interface FileRoutesByFullPath {
   '/shops/$shopId': typeof AuthenticatedShopsShopIdRoute
   '/shops/manage': typeof AuthenticatedShopsManageRoute
   '/shops/setup': typeof AuthenticatedShopsSetupRoute
+  '/tobacco/$listingId': typeof AuthenticatedTobaccoListingIdRoute
   '/transport/$vehicleId': typeof AuthenticatedTransportVehicleIdRoute
   '/equipment/': typeof AuthenticatedEquipmentIndexRoute
   '/farmers/': typeof AuthenticatedFarmersIndexRoute
   '/marketplace/': typeof AuthenticatedMarketplaceIndexRoute
   '/orders/': typeof AuthenticatedOrdersIndexRoute
   '/shops/': typeof AuthenticatedShopsIndexRoute
+  '/tobacco/': typeof AuthenticatedTobaccoIndexRoute
   '/transport/': typeof AuthenticatedTransportIndexRoute
+  '/dashboard/tobacco/create-listing': typeof AuthenticatedDashboardTobaccoCreateListingRoute
+  '/dashboard/tobacco/listings': typeof AuthenticatedDashboardTobaccoListingsRoute
+  '/dashboard/tobacco/offers': typeof AuthenticatedDashboardTobaccoOffersRoute
+  '/dashboard/tobacco/trades': typeof AuthenticatedDashboardTobaccoTradesRoute
+  '/dashboard/tobacco/verification': typeof AuthenticatedDashboardTobaccoVerificationRoute
+  '/dashboard/tobacco/': typeof AuthenticatedDashboardTobaccoIndexRoute
 }
 export interface FileRoutesByTo {
   '/forgot-password': typeof ForgotPasswordRoute
@@ -291,6 +363,7 @@ export interface FileRoutesByTo {
   '/settings': typeof AuthenticatedSettingsRoute
   '/checkout/payment-return': typeof CheckoutPaymentReturnRoute
   '/': typeof AuthenticatedIndexRoute
+  '/admin/tobacco': typeof AuthenticatedAdminTobaccoRoute
   '/checkout/confirmation': typeof AuthenticatedCheckoutConfirmationRoute
   '/community/$postId': typeof AuthenticatedCommunityPostIdRoute
   '/equipment/$equipmentId': typeof AuthenticatedEquipmentEquipmentIdRoute
@@ -302,13 +375,21 @@ export interface FileRoutesByTo {
   '/shops/$shopId': typeof AuthenticatedShopsShopIdRoute
   '/shops/manage': typeof AuthenticatedShopsManageRoute
   '/shops/setup': typeof AuthenticatedShopsSetupRoute
+  '/tobacco/$listingId': typeof AuthenticatedTobaccoListingIdRoute
   '/transport/$vehicleId': typeof AuthenticatedTransportVehicleIdRoute
   '/equipment': typeof AuthenticatedEquipmentIndexRoute
   '/farmers': typeof AuthenticatedFarmersIndexRoute
   '/marketplace': typeof AuthenticatedMarketplaceIndexRoute
   '/orders': typeof AuthenticatedOrdersIndexRoute
   '/shops': typeof AuthenticatedShopsIndexRoute
+  '/tobacco': typeof AuthenticatedTobaccoIndexRoute
   '/transport': typeof AuthenticatedTransportIndexRoute
+  '/dashboard/tobacco/create-listing': typeof AuthenticatedDashboardTobaccoCreateListingRoute
+  '/dashboard/tobacco/listings': typeof AuthenticatedDashboardTobaccoListingsRoute
+  '/dashboard/tobacco/offers': typeof AuthenticatedDashboardTobaccoOffersRoute
+  '/dashboard/tobacco/trades': typeof AuthenticatedDashboardTobaccoTradesRoute
+  '/dashboard/tobacco/verification': typeof AuthenticatedDashboardTobaccoVerificationRoute
+  '/dashboard/tobacco': typeof AuthenticatedDashboardTobaccoIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -329,6 +410,7 @@ export interface FileRoutesById {
   '/_authenticated/settings': typeof AuthenticatedSettingsRoute
   '/checkout/payment-return': typeof CheckoutPaymentReturnRoute
   '/_authenticated/': typeof AuthenticatedIndexRoute
+  '/_authenticated/admin_/tobacco': typeof AuthenticatedAdminTobaccoRoute
   '/_authenticated/checkout/confirmation': typeof AuthenticatedCheckoutConfirmationRoute
   '/_authenticated/community/$postId': typeof AuthenticatedCommunityPostIdRoute
   '/_authenticated/equipment/$equipmentId': typeof AuthenticatedEquipmentEquipmentIdRoute
@@ -340,13 +422,21 @@ export interface FileRoutesById {
   '/_authenticated/shops/$shopId': typeof AuthenticatedShopsShopIdRoute
   '/_authenticated/shops/manage': typeof AuthenticatedShopsManageRoute
   '/_authenticated/shops/setup': typeof AuthenticatedShopsSetupRoute
+  '/_authenticated/tobacco/$listingId': typeof AuthenticatedTobaccoListingIdRoute
   '/_authenticated/transport/$vehicleId': typeof AuthenticatedTransportVehicleIdRoute
   '/_authenticated/equipment/': typeof AuthenticatedEquipmentIndexRoute
   '/_authenticated/farmers/': typeof AuthenticatedFarmersIndexRoute
   '/_authenticated/marketplace/': typeof AuthenticatedMarketplaceIndexRoute
   '/_authenticated/orders/': typeof AuthenticatedOrdersIndexRoute
   '/_authenticated/shops/': typeof AuthenticatedShopsIndexRoute
+  '/_authenticated/tobacco/': typeof AuthenticatedTobaccoIndexRoute
   '/_authenticated/transport/': typeof AuthenticatedTransportIndexRoute
+  '/_authenticated/dashboard_/tobacco/create-listing': typeof AuthenticatedDashboardTobaccoCreateListingRoute
+  '/_authenticated/dashboard_/tobacco/listings': typeof AuthenticatedDashboardTobaccoListingsRoute
+  '/_authenticated/dashboard_/tobacco/offers': typeof AuthenticatedDashboardTobaccoOffersRoute
+  '/_authenticated/dashboard_/tobacco/trades': typeof AuthenticatedDashboardTobaccoTradesRoute
+  '/_authenticated/dashboard_/tobacco/verification': typeof AuthenticatedDashboardTobaccoVerificationRoute
+  '/_authenticated/dashboard_/tobacco/': typeof AuthenticatedDashboardTobaccoIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -367,6 +457,7 @@ export interface FileRouteTypes {
     | '/receipts'
     | '/settings'
     | '/checkout/payment-return'
+    | '/admin/tobacco'
     | '/checkout/confirmation'
     | '/community/$postId'
     | '/equipment/$equipmentId'
@@ -378,13 +469,21 @@ export interface FileRouteTypes {
     | '/shops/$shopId'
     | '/shops/manage'
     | '/shops/setup'
+    | '/tobacco/$listingId'
     | '/transport/$vehicleId'
     | '/equipment/'
     | '/farmers/'
     | '/marketplace/'
     | '/orders/'
     | '/shops/'
+    | '/tobacco/'
     | '/transport/'
+    | '/dashboard/tobacco/create-listing'
+    | '/dashboard/tobacco/listings'
+    | '/dashboard/tobacco/offers'
+    | '/dashboard/tobacco/trades'
+    | '/dashboard/tobacco/verification'
+    | '/dashboard/tobacco/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/forgot-password'
@@ -403,6 +502,7 @@ export interface FileRouteTypes {
     | '/settings'
     | '/checkout/payment-return'
     | '/'
+    | '/admin/tobacco'
     | '/checkout/confirmation'
     | '/community/$postId'
     | '/equipment/$equipmentId'
@@ -414,13 +514,21 @@ export interface FileRouteTypes {
     | '/shops/$shopId'
     | '/shops/manage'
     | '/shops/setup'
+    | '/tobacco/$listingId'
     | '/transport/$vehicleId'
     | '/equipment'
     | '/farmers'
     | '/marketplace'
     | '/orders'
     | '/shops'
+    | '/tobacco'
     | '/transport'
+    | '/dashboard/tobacco/create-listing'
+    | '/dashboard/tobacco/listings'
+    | '/dashboard/tobacco/offers'
+    | '/dashboard/tobacco/trades'
+    | '/dashboard/tobacco/verification'
+    | '/dashboard/tobacco'
   id:
     | '__root__'
     | '/_authenticated'
@@ -440,6 +548,7 @@ export interface FileRouteTypes {
     | '/_authenticated/settings'
     | '/checkout/payment-return'
     | '/_authenticated/'
+    | '/_authenticated/admin_/tobacco'
     | '/_authenticated/checkout/confirmation'
     | '/_authenticated/community/$postId'
     | '/_authenticated/equipment/$equipmentId'
@@ -451,13 +560,21 @@ export interface FileRouteTypes {
     | '/_authenticated/shops/$shopId'
     | '/_authenticated/shops/manage'
     | '/_authenticated/shops/setup'
+    | '/_authenticated/tobacco/$listingId'
     | '/_authenticated/transport/$vehicleId'
     | '/_authenticated/equipment/'
     | '/_authenticated/farmers/'
     | '/_authenticated/marketplace/'
     | '/_authenticated/orders/'
     | '/_authenticated/shops/'
+    | '/_authenticated/tobacco/'
     | '/_authenticated/transport/'
+    | '/_authenticated/dashboard_/tobacco/create-listing'
+    | '/_authenticated/dashboard_/tobacco/listings'
+    | '/_authenticated/dashboard_/tobacco/offers'
+    | '/_authenticated/dashboard_/tobacco/trades'
+    | '/_authenticated/dashboard_/tobacco/verification'
+    | '/_authenticated/dashboard_/tobacco/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -597,6 +714,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedTransportIndexRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/_authenticated/tobacco/': {
+      id: '/_authenticated/tobacco/'
+      path: '/tobacco'
+      fullPath: '/tobacco/'
+      preLoaderRoute: typeof AuthenticatedTobaccoIndexRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
     '/_authenticated/shops/': {
       id: '/_authenticated/shops/'
       path: '/shops'
@@ -637,6 +761,13 @@ declare module '@tanstack/react-router' {
       path: '/transport/$vehicleId'
       fullPath: '/transport/$vehicleId'
       preLoaderRoute: typeof AuthenticatedTransportVehicleIdRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/tobacco/$listingId': {
+      id: '/_authenticated/tobacco/$listingId'
+      path: '/tobacco/$listingId'
+      fullPath: '/tobacco/$listingId'
+      preLoaderRoute: typeof AuthenticatedTobaccoListingIdRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
     '/_authenticated/shops/setup': {
@@ -716,6 +847,55 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedCheckoutConfirmationRouteImport
       parentRoute: typeof AuthenticatedCheckoutRoute
     }
+    '/_authenticated/admin_/tobacco': {
+      id: '/_authenticated/admin_/tobacco'
+      path: '/admin/tobacco'
+      fullPath: '/admin/tobacco'
+      preLoaderRoute: typeof AuthenticatedAdminTobaccoRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/dashboard_/tobacco/': {
+      id: '/_authenticated/dashboard_/tobacco/'
+      path: '/dashboard/tobacco'
+      fullPath: '/dashboard/tobacco/'
+      preLoaderRoute: typeof AuthenticatedDashboardTobaccoIndexRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/dashboard_/tobacco/verification': {
+      id: '/_authenticated/dashboard_/tobacco/verification'
+      path: '/dashboard/tobacco/verification'
+      fullPath: '/dashboard/tobacco/verification'
+      preLoaderRoute: typeof AuthenticatedDashboardTobaccoVerificationRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/dashboard_/tobacco/trades': {
+      id: '/_authenticated/dashboard_/tobacco/trades'
+      path: '/dashboard/tobacco/trades'
+      fullPath: '/dashboard/tobacco/trades'
+      preLoaderRoute: typeof AuthenticatedDashboardTobaccoTradesRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/dashboard_/tobacco/offers': {
+      id: '/_authenticated/dashboard_/tobacco/offers'
+      path: '/dashboard/tobacco/offers'
+      fullPath: '/dashboard/tobacco/offers'
+      preLoaderRoute: typeof AuthenticatedDashboardTobaccoOffersRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/dashboard_/tobacco/listings': {
+      id: '/_authenticated/dashboard_/tobacco/listings'
+      path: '/dashboard/tobacco/listings'
+      fullPath: '/dashboard/tobacco/listings'
+      preLoaderRoute: typeof AuthenticatedDashboardTobaccoListingsRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/dashboard_/tobacco/create-listing': {
+      id: '/_authenticated/dashboard_/tobacco/create-listing'
+      path: '/dashboard/tobacco/create-listing'
+      fullPath: '/dashboard/tobacco/create-listing'
+      preLoaderRoute: typeof AuthenticatedDashboardTobaccoCreateListingRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
   }
 }
 
@@ -759,6 +939,7 @@ interface AuthenticatedRouteChildren {
   AuthenticatedReceiptsRoute: typeof AuthenticatedReceiptsRoute
   AuthenticatedSettingsRoute: typeof AuthenticatedSettingsRoute
   AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
+  AuthenticatedAdminTobaccoRoute: typeof AuthenticatedAdminTobaccoRoute
   AuthenticatedEquipmentEquipmentIdRoute: typeof AuthenticatedEquipmentEquipmentIdRoute
   AuthenticatedFarmersFarmerIdRoute: typeof AuthenticatedFarmersFarmerIdRoute
   AuthenticatedMarketplaceListingIdRoute: typeof AuthenticatedMarketplaceListingIdRoute
@@ -768,13 +949,21 @@ interface AuthenticatedRouteChildren {
   AuthenticatedShopsShopIdRoute: typeof AuthenticatedShopsShopIdRoute
   AuthenticatedShopsManageRoute: typeof AuthenticatedShopsManageRoute
   AuthenticatedShopsSetupRoute: typeof AuthenticatedShopsSetupRoute
+  AuthenticatedTobaccoListingIdRoute: typeof AuthenticatedTobaccoListingIdRoute
   AuthenticatedTransportVehicleIdRoute: typeof AuthenticatedTransportVehicleIdRoute
   AuthenticatedEquipmentIndexRoute: typeof AuthenticatedEquipmentIndexRoute
   AuthenticatedFarmersIndexRoute: typeof AuthenticatedFarmersIndexRoute
   AuthenticatedMarketplaceIndexRoute: typeof AuthenticatedMarketplaceIndexRoute
   AuthenticatedOrdersIndexRoute: typeof AuthenticatedOrdersIndexRoute
   AuthenticatedShopsIndexRoute: typeof AuthenticatedShopsIndexRoute
+  AuthenticatedTobaccoIndexRoute: typeof AuthenticatedTobaccoIndexRoute
   AuthenticatedTransportIndexRoute: typeof AuthenticatedTransportIndexRoute
+  AuthenticatedDashboardTobaccoCreateListingRoute: typeof AuthenticatedDashboardTobaccoCreateListingRoute
+  AuthenticatedDashboardTobaccoListingsRoute: typeof AuthenticatedDashboardTobaccoListingsRoute
+  AuthenticatedDashboardTobaccoOffersRoute: typeof AuthenticatedDashboardTobaccoOffersRoute
+  AuthenticatedDashboardTobaccoTradesRoute: typeof AuthenticatedDashboardTobaccoTradesRoute
+  AuthenticatedDashboardTobaccoVerificationRoute: typeof AuthenticatedDashboardTobaccoVerificationRoute
+  AuthenticatedDashboardTobaccoIndexRoute: typeof AuthenticatedDashboardTobaccoIndexRoute
 }
 
 const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
@@ -789,6 +978,7 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedReceiptsRoute: AuthenticatedReceiptsRoute,
   AuthenticatedSettingsRoute: AuthenticatedSettingsRoute,
   AuthenticatedIndexRoute: AuthenticatedIndexRoute,
+  AuthenticatedAdminTobaccoRoute: AuthenticatedAdminTobaccoRoute,
   AuthenticatedEquipmentEquipmentIdRoute:
     AuthenticatedEquipmentEquipmentIdRoute,
   AuthenticatedFarmersFarmerIdRoute: AuthenticatedFarmersFarmerIdRoute,
@@ -800,13 +990,27 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedShopsShopIdRoute: AuthenticatedShopsShopIdRoute,
   AuthenticatedShopsManageRoute: AuthenticatedShopsManageRoute,
   AuthenticatedShopsSetupRoute: AuthenticatedShopsSetupRoute,
+  AuthenticatedTobaccoListingIdRoute: AuthenticatedTobaccoListingIdRoute,
   AuthenticatedTransportVehicleIdRoute: AuthenticatedTransportVehicleIdRoute,
   AuthenticatedEquipmentIndexRoute: AuthenticatedEquipmentIndexRoute,
   AuthenticatedFarmersIndexRoute: AuthenticatedFarmersIndexRoute,
   AuthenticatedMarketplaceIndexRoute: AuthenticatedMarketplaceIndexRoute,
   AuthenticatedOrdersIndexRoute: AuthenticatedOrdersIndexRoute,
   AuthenticatedShopsIndexRoute: AuthenticatedShopsIndexRoute,
+  AuthenticatedTobaccoIndexRoute: AuthenticatedTobaccoIndexRoute,
   AuthenticatedTransportIndexRoute: AuthenticatedTransportIndexRoute,
+  AuthenticatedDashboardTobaccoCreateListingRoute:
+    AuthenticatedDashboardTobaccoCreateListingRoute,
+  AuthenticatedDashboardTobaccoListingsRoute:
+    AuthenticatedDashboardTobaccoListingsRoute,
+  AuthenticatedDashboardTobaccoOffersRoute:
+    AuthenticatedDashboardTobaccoOffersRoute,
+  AuthenticatedDashboardTobaccoTradesRoute:
+    AuthenticatedDashboardTobaccoTradesRoute,
+  AuthenticatedDashboardTobaccoVerificationRoute:
+    AuthenticatedDashboardTobaccoVerificationRoute,
+  AuthenticatedDashboardTobaccoIndexRoute:
+    AuthenticatedDashboardTobaccoIndexRoute,
 }
 
 const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(

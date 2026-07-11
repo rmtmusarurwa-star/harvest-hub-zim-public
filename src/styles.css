@@ -50,11 +50,11 @@
 :root {
   --radius: 0.75rem;
 
-  /* Harvest Hub Zimbabwe palette */
-  --background: #080F0C;
-  --foreground: #F0EDE6;
-  --surface: #0F1F18;
-  --surface-2: #162A20;
+  /* Harvest Hub premium field-market palette */
+  --background: #050907;
+  --foreground: #F4F0E6;
+  --surface: #0B1711;
+  --surface-2: #13251C;
 
   --primary: #0D3B2E;
   --primary-foreground: #F0EDE6;
@@ -62,14 +62,14 @@
   --secondary-foreground: #080F0C;
   --accent: #E8A020;
   --accent-foreground: #080F0C;
-  --muted-foreground: #8A9E95;
+  --muted-foreground: #93A79D;
 
   --destructive: #b3261e;
-  --border: rgba(240, 237, 230, 0.08);
-  --input: rgba(240, 237, 230, 0.12);
+  --border: rgba(244, 240, 230, 0.095);
+  --input: rgba(244, 240, 230, 0.14);
   --ring: #C9A84C;
 
-  --sidebar: rgba(15, 31, 24, 0.6);
+  --sidebar: rgba(8, 18, 13, 0.82);
   --sidebar-foreground: #F0EDE6;
   --sidebar-primary: #0D3B2E;
   --sidebar-primary-foreground: #F0EDE6;
@@ -81,10 +81,10 @@
 
 .dark {
   /* Dark theme (default) */
-  --background: #080F0C;
-  --foreground: #F0EDE6;
-  --surface: #0F1F18;
-  --surface-2: #162A20;
+  --background: #050907;
+  --foreground: #F4F0E6;
+  --surface: #0B1711;
+  --surface-2: #13251C;
 
   --primary: #0D3B2E;
   --primary-foreground: #F0EDE6;
@@ -92,14 +92,14 @@
   --secondary-foreground: #080F0C;
   --accent: #E8A020;
   --accent-foreground: #080F0C;
-  --muted-foreground: #8A9E95;
+  --muted-foreground: #93A79D;
 
   --destructive: #b3261e;
-  --border: rgba(240, 237, 230, 0.08);
-  --input: rgba(240, 237, 230, 0.12);
+  --border: rgba(244, 240, 230, 0.095);
+  --input: rgba(244, 240, 230, 0.14);
   --ring: #C9A84C;
 
-  --sidebar: rgba(15, 31, 24, 0.6);
+  --sidebar: rgba(8, 18, 13, 0.82);
   --sidebar-foreground: #F0EDE6;
   --sidebar-primary: #0D3B2E;
   --sidebar-primary-foreground: #F0EDE6;
@@ -155,23 +155,111 @@
 
   h1, h2, h3, h4, .font-display {
     font-family: var(--font-display);
-    letter-spacing: -0.01em;
+    letter-spacing: 0;
   }
 }
 
 @layer utilities {
   .glass {
-    background: color-mix(in oklab, var(--surface) 70%, transparent);
+    background:
+      linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.012)),
+      color-mix(in oklab, var(--surface) 72%, transparent);
     backdrop-filter: blur(20px) saturate(140%);
     -webkit-backdrop-filter: blur(20px) saturate(140%);
     border: 1px solid var(--border);
+    box-shadow: 0 24px 70px -48px rgba(0,0,0,0.9), inset 0 1px 0 rgba(255,255,255,0.045);
   }
 
   .glass-strong {
-    background: color-mix(in oklab, var(--surface) 88%, transparent);
+    background:
+      linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.012)),
+      color-mix(in oklab, var(--surface) 90%, transparent);
     backdrop-filter: blur(28px) saturate(160%);
     -webkit-backdrop-filter: blur(28px) saturate(160%);
     border: 1px solid var(--border);
+    box-shadow: 0 30px 90px -52px rgba(0,0,0,0.92), inset 0 1px 0 rgba(255,255,255,0.055);
+  }
+
+  .premium-shell {
+    background:
+      radial-gradient(75% 62% at 18% 0%, rgba(201,168,76,0.16), transparent 58%),
+      radial-gradient(60% 52% at 88% 16%, rgba(13,59,46,0.42), transparent 64%),
+      linear-gradient(180deg, rgba(5,9,7,0.18), rgba(5,9,7,0.88) 72%);
+  }
+
+  .premium-section {
+    position: relative;
+    overflow: hidden;
+    border-radius: 28px;
+    border: 1px solid rgba(244,240,230,0.09);
+    background:
+      linear-gradient(135deg, rgba(255,255,255,0.055), rgba(255,255,255,0.014) 42%, rgba(201,168,76,0.045)),
+      color-mix(in oklab, var(--surface) 82%, transparent);
+    box-shadow: 0 34px 110px -70px rgba(0,0,0,0.95), inset 0 1px 0 rgba(255,255,255,0.06);
+  }
+
+  .premium-section::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(90deg, transparent, rgba(255,255,255,0.035), transparent),
+      radial-gradient(60% 42% at 18% 0%, rgba(201,168,76,0.13), transparent 70%);
+    opacity: 0.8;
+  }
+
+  .premium-section > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .premium-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    border: 1px solid rgba(244,240,230,0.09);
+    background:
+      linear-gradient(145deg, rgba(255,255,255,0.052), rgba(255,255,255,0.014) 46%, rgba(201,168,76,0.035)),
+      rgba(11,23,17,0.78);
+    box-shadow: 0 22px 80px -58px rgba(0,0,0,0.95), inset 0 1px 0 rgba(255,255,255,0.055);
+  }
+
+  .premium-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(70% 44% at 15% 0%, rgba(201,168,76,0.12), transparent 62%);
+    opacity: 0.9;
+  }
+
+  .premium-card > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .ops-shell {
+    background:
+      radial-gradient(65% 48% at 8% 0%, rgba(201,168,76,0.08), transparent 58%),
+      radial-gradient(52% 38% at 100% 18%, rgba(26,82,64,0.20), transparent 68%),
+      linear-gradient(180deg, #050907 0%, #07100c 48%, #050907 100%);
+  }
+
+  .ops-panel {
+    border: 1px solid rgba(244,240,230,0.085);
+    background:
+      linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.012)),
+      rgba(9,18,13,0.84);
+    box-shadow: 0 24px 70px -54px rgba(0,0,0,0.95), inset 0 1px 0 rgba(255,255,255,0.045);
+  }
+
+  .ops-divider {
+    background: linear-gradient(90deg, transparent, rgba(201,168,76,0.42), transparent);
+  }
+
+  .text-balance {
+    text-wrap: balance;
   }
 
   .dark .ambient-glow {
