@@ -29,11 +29,13 @@ import {
   primaryBtnSm,
 } from "@/components/tobacco/TobaccoShell";
 import {
+  TOBACCO_MARKETS,
   TOBACCO_TYPES,
   canBuy,
   isVerified,
   logTobaccoAudit,
   tdb,
+  useTobaccoBidStats,
   useTobaccoProfile,
   type TobaccoListing,
 } from "@/lib/tobacco";
@@ -182,7 +184,9 @@ function TobaccoListingDetail() {
             </div>
             <div className="mt-1 text-xs text-muted-foreground">
               Indicative value {fmtMoney(listing.asking_price_per_kg * listing.estimated_weight_kg, listing.currency)} for the full lot
+              {" · "}{TOBACCO_MARKETS.find((m) => m.code === (listing.country ?? "ZW"))?.name ?? "Zimbabwe"} market
             </div>
+            <BidActivity listing={listing} />
 
             <div className="mt-4 border-t border-white/5 pt-4">
               {isOwner ? (
@@ -230,6 +234,18 @@ function Spec({ label, value }: { label: string; value: string }) {
     <div className="rounded-xl border border-white/8 bg-white/[0.03] px-3 py-2">
       <dt className="text-[10px] uppercase tracking-[0.14em] text-muted-foreground">{label}</dt>
       <dd className="mt-0.5 text-xs text-foreground">{value}</dd>
+    </div>
+  );
+}
+
+function BidActivity({ listing }: { listing: TobaccoListing }) {
+  const { data: bidStats } = useTobaccoBidStats();
+  const stats = bidStats?.get(listing.id);
+  if (!stats) return null;
+  return (
+    <div className="mt-3 rounded-xl border border-secondary/25 bg-secondary/[0.08] px-3 py-2 text-xs text-secondary">
+      Live bidding: {stats.open_bids} open bid{stats.open_bids === 1 ? "" : "s"} · current top{" "}
+      {fmtMoney(stats.top_price, listing.currency)}/kg
     </div>
   );
 }

@@ -111,6 +111,7 @@ function CreateListing() {
           preferred_sale_location: f.preferred_sale_location.trim(),
           description: f.description.trim(),
           traceability: f.traceability.trim(),
+          country: profile?.country ?? "ZW",
           status: submitForReview ? "pending_review" : "draft",
         })
         .select("id, status")

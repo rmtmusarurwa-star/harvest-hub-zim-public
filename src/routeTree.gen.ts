@@ -34,6 +34,7 @@ import { Route as AuthenticatedMarketplaceIndexRouteImport } from './routes/_aut
 import { Route as AuthenticatedFarmersIndexRouteImport } from './routes/_authenticated/farmers/index'
 import { Route as AuthenticatedEquipmentIndexRouteImport } from './routes/_authenticated/equipment/index'
 import { Route as AuthenticatedTransportVehicleIdRouteImport } from './routes/_authenticated/transport/$vehicleId'
+import { Route as AuthenticatedTobaccoRequirementsRouteImport } from './routes/_authenticated/tobacco.requirements'
 import { Route as AuthenticatedTobaccoListingIdRouteImport } from './routes/_authenticated/tobacco.$listingId'
 import { Route as AuthenticatedShopsSetupRouteImport } from './routes/_authenticated/shops/setup'
 import { Route as AuthenticatedShopsManageRouteImport } from './routes/_authenticated/shops/manage'
@@ -187,6 +188,12 @@ const AuthenticatedTransportVehicleIdRoute =
     path: '/transport/$vehicleId',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
+const AuthenticatedTobaccoRequirementsRoute =
+  AuthenticatedTobaccoRequirementsRouteImport.update({
+    id: '/tobacco/requirements',
+    path: '/tobacco/requirements',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
 const AuthenticatedTobaccoListingIdRoute =
   AuthenticatedTobaccoListingIdRouteImport.update({
     id: '/tobacco/$listingId',
@@ -331,6 +338,7 @@ export interface FileRoutesByFullPath {
   '/shops/manage': typeof AuthenticatedShopsManageRoute
   '/shops/setup': typeof AuthenticatedShopsSetupRoute
   '/tobacco/$listingId': typeof AuthenticatedTobaccoListingIdRoute
+  '/tobacco/requirements': typeof AuthenticatedTobaccoRequirementsRoute
   '/transport/$vehicleId': typeof AuthenticatedTransportVehicleIdRoute
   '/equipment/': typeof AuthenticatedEquipmentIndexRoute
   '/farmers/': typeof AuthenticatedFarmersIndexRoute
@@ -376,6 +384,7 @@ export interface FileRoutesByTo {
   '/shops/manage': typeof AuthenticatedShopsManageRoute
   '/shops/setup': typeof AuthenticatedShopsSetupRoute
   '/tobacco/$listingId': typeof AuthenticatedTobaccoListingIdRoute
+  '/tobacco/requirements': typeof AuthenticatedTobaccoRequirementsRoute
   '/transport/$vehicleId': typeof AuthenticatedTransportVehicleIdRoute
   '/equipment': typeof AuthenticatedEquipmentIndexRoute
   '/farmers': typeof AuthenticatedFarmersIndexRoute
@@ -423,6 +432,7 @@ export interface FileRoutesById {
   '/_authenticated/shops/manage': typeof AuthenticatedShopsManageRoute
   '/_authenticated/shops/setup': typeof AuthenticatedShopsSetupRoute
   '/_authenticated/tobacco/$listingId': typeof AuthenticatedTobaccoListingIdRoute
+  '/_authenticated/tobacco/requirements': typeof AuthenticatedTobaccoRequirementsRoute
   '/_authenticated/transport/$vehicleId': typeof AuthenticatedTransportVehicleIdRoute
   '/_authenticated/equipment/': typeof AuthenticatedEquipmentIndexRoute
   '/_authenticated/farmers/': typeof AuthenticatedFarmersIndexRoute
@@ -470,6 +480,7 @@ export interface FileRouteTypes {
     | '/shops/manage'
     | '/shops/setup'
     | '/tobacco/$listingId'
+    | '/tobacco/requirements'
     | '/transport/$vehicleId'
     | '/equipment/'
     | '/farmers/'
@@ -515,6 +526,7 @@ export interface FileRouteTypes {
     | '/shops/manage'
     | '/shops/setup'
     | '/tobacco/$listingId'
+    | '/tobacco/requirements'
     | '/transport/$vehicleId'
     | '/equipment'
     | '/farmers'
@@ -561,6 +573,7 @@ export interface FileRouteTypes {
     | '/_authenticated/shops/manage'
     | '/_authenticated/shops/setup'
     | '/_authenticated/tobacco/$listingId'
+    | '/_authenticated/tobacco/requirements'
     | '/_authenticated/transport/$vehicleId'
     | '/_authenticated/equipment/'
     | '/_authenticated/farmers/'
@@ -763,6 +776,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedTransportVehicleIdRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/_authenticated/tobacco/requirements': {
+      id: '/_authenticated/tobacco/requirements'
+      path: '/tobacco/requirements'
+      fullPath: '/tobacco/requirements'
+      preLoaderRoute: typeof AuthenticatedTobaccoRequirementsRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
     '/_authenticated/tobacco/$listingId': {
       id: '/_authenticated/tobacco/$listingId'
       path: '/tobacco/$listingId'
@@ -950,6 +970,7 @@ interface AuthenticatedRouteChildren {
   AuthenticatedShopsManageRoute: typeof AuthenticatedShopsManageRoute
   AuthenticatedShopsSetupRoute: typeof AuthenticatedShopsSetupRoute
   AuthenticatedTobaccoListingIdRoute: typeof AuthenticatedTobaccoListingIdRoute
+  AuthenticatedTobaccoRequirementsRoute: typeof AuthenticatedTobaccoRequirementsRoute
   AuthenticatedTransportVehicleIdRoute: typeof AuthenticatedTransportVehicleIdRoute
   AuthenticatedEquipmentIndexRoute: typeof AuthenticatedEquipmentIndexRoute
   AuthenticatedFarmersIndexRoute: typeof AuthenticatedFarmersIndexRoute
@@ -991,6 +1012,7 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedShopsManageRoute: AuthenticatedShopsManageRoute,
   AuthenticatedShopsSetupRoute: AuthenticatedShopsSetupRoute,
   AuthenticatedTobaccoListingIdRoute: AuthenticatedTobaccoListingIdRoute,
+  AuthenticatedTobaccoRequirementsRoute: AuthenticatedTobaccoRequirementsRoute,
   AuthenticatedTransportVehicleIdRoute: AuthenticatedTransportVehicleIdRoute,
   AuthenticatedEquipmentIndexRoute: AuthenticatedEquipmentIndexRoute,
   AuthenticatedFarmersIndexRoute: AuthenticatedFarmersIndexRoute,
@@ -1028,3 +1050,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}

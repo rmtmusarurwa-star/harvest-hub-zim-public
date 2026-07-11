@@ -15,6 +15,7 @@ import {
   Users,
   Wheat,
   ShoppingBag,
+  CloudSun,
   TrendingUp,
   MessageSquare,
   Quote,
@@ -22,16 +23,28 @@ import {
   Phone,
   Landmark,
   Banknote,
+  BadgeCheck,
   Globe2,
   Languages,
   Ruler,
   Route as RouteIcon,
+  Leaf,
 } from "lucide-react";
 import { Wordmark } from "@/components/brand/Wordmark";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth-context";
-import { FieldMapBackground } from "@/components/brand/FieldMapBackground";
-import { EmergentCinematicLayer } from "@/components/brand/EmergentCinematicLayer";
+import {
+  ScrollProgressBar,
+  CinematicHeroMockup,
+  Tilt3DCard,
+  AnimatedCounter,
+  RevealOnScroll,
+  Parallax,
+} from "@/components/landing/Cinematic3D";
+import { CinematicBackground } from "@/components/landing/CinematicBackground";
+import { ZimbabweHeatmap } from "@/components/landing/ZimbabweHeatmap";
+import { TestimonialCarousel } from "@/components/landing/TestimonialCarousel";
+import { GuestAiChat } from "@/components/brand/GuestAiChat";
 
 export const Route = createFileRoute("/_authenticated/")({
   component: IndexPage,
@@ -74,31 +87,31 @@ function useLiveStats() {
 
 // ─── Data ────────────────────────────────────────────────────────────────────
 const FARMER_STEPS = [
-  { icon: Package, step: "1", title: "Post a listing", desc: "Add crop, livestock, tobacco, equipment or input details. Set your price, location and availability." },
+  { icon: Package, step: "1", title: "Post a listing", desc: "Add crop, livestock, tobacco or equipment details in about a minute. Set your price and location. That's it." },
   { icon: Users, step: "2", title: "Buyers come to you", desc: "No calling around. No middleman taking a cut. Buyers find your listing and reach out directly." },
   { icon: Truck, step: "3", title: "Move the goods", desc: "Post a transport request. Drivers quote. You pick one and coordinate delivery, all in one place." },
 ];
 
 const BUYER_STEPS = [
-  { icon: Store, step: "1", title: "Search what you need", desc: "Maize, tobacco, tomatoes, cattle, tractors and more are all here. Filter by region, price and quantity." },
+  { icon: Store, step: "1", title: "Search what you need", desc: "Maize, tobacco, tomatoes, cattle, tractors, and more are all here. Filter by region, price, and quantity." },
   { icon: BarChart3, step: "2", title: "See the real price", desc: "Regional market prices are pulled from actual live listings, not a static table someone last updated in 2022." },
-  { icon: ShoppingBag, step: "3", title: "Order and pay", desc: "Use the payment methods supported in your active market. Place the order, track it and move the goods." },
+  { icon: ShoppingBag, step: "3", title: "Order and pay", desc: "Use the payment methods supported in your active market. Place the order, track it, get your produce." },
 ];
 
 const FEATURES = [
-  { icon: Bot, title: "Harvest AI", desc: "Type a question in Shona, Ndebele or English. It pulls live data — prices, weather, disease symptoms — and answers in seconds. Also on WhatsApp." },
-  { icon: BarChart3, title: "Market prices", desc: "What is soya beans going for in Gweru right now? Regional market prices come from active listings, not guesswork." },
-  { icon: Store, title: "Input suppliers", desc: "Agro-vets, feed suppliers, irrigation equipment and more. Open your own shop or browse verified stores in the active market." },
+  { icon: Bot, title: "Harvest AI", desc: "Type a question in Shona, Ndebele or English. It pulls live prices, weather, and disease guidance, then answers in seconds. Also on WhatsApp." },
+  { icon: BarChart3, title: "Market prices", desc: "What's soya beans going for in Gweru right now? The data comes from active listings, not guesswork." },
+  { icon: Store, title: "Input suppliers", desc: "Agro-vets, feed suppliers, irrigation equipment and more. Open your own shop or browse verified stores in your active market." },
   { icon: Truck, title: "Transport", desc: "Post a request with your cargo, route and budget. Nearby drivers respond. You don't have to know anyone." },
   { icon: ShieldCheck, title: "Verified sellers", desc: "Every listing links to a real Harvest Hub account. One tap to report anything that looks off." },
-  { icon: TrendingUp, title: "Export readiness", desc: "Clean listings, trade records, routes and settlement trails make local trade easier to scale later." },
+  { icon: TrendingUp, title: "Export readiness", desc: "Keep clean listings, order records, routes and settlement trails so local trade can grow into regional trade." },
 ];
 
 const TESTIMONIALS = [
   {
     name: "Tendai Moyo",
     role: "Maize farmer · Mashonaland West",
-    quote: "I used to sell through a broker who took 30% off the top. First week on Harvest Hub I sold 3 tonnes directly to a buyer in Harare. He paid via EcoCash — money was in my account the same day.",
+    quote: "I used to sell through a broker who took 30% off the top. First week on Harvest Hub I sold 3 tonnes directly to a buyer in Harare. He paid via EcoCash, and the money was in my account the same day.",
     initials: "TM",
   },
   {
@@ -128,34 +141,13 @@ const POSITIONING_PROOF = [
   "Designed for local trade, regional expansion and export readiness",
 ];
 
-const MARKET_PREVIEWS = [
-  {
-    title: "White maize bulk supply",
-    location: "Gweru",
-    quantity: "12 tonnes",
-    status: "Verified supplier",
-  },
-  {
-    title: "Flue-cured tobacco lots",
-    location: "Marondera",
-    quantity: "42 bales",
-    status: "Verification required",
-  },
-  {
-    title: "Fresh tomato harvest",
-    location: "Mutoko",
-    quantity: "Available this week",
-    status: "Direct farmer listing",
-  },
-];
-
 const LOCAL_MARKET_FIELDS = [
-  { icon: Globe2, title: "Country", desc: "Each market can define its operating country and launch status." },
+  { icon: Globe2, title: "Country", desc: "Each market can define its own operating country and launch status." },
   { icon: MapPin, title: "Province or region", desc: "Listings, prices and transport demand can be grouped by local regions." },
   { icon: Store, title: "District or city", desc: "Search stays useful at the level where buyers and sellers actually trade." },
   { icon: Wallet, title: "Currency", desc: "Pricing and settlement can follow the active market's currency rules." },
   { icon: Languages, title: "Language", desc: "Harvest AI and product copy can adapt to local languages over time." },
-  { icon: Ruler, title: "Units", desc: "Kg, tonnes, crates, head, bales, bags and local units can be handled per category." },
+  { icon: Ruler, title: "Units", desc: "Kg, tonnes, crates, head, bags and local units can be handled per category." },
   { icon: Landmark, title: "Local payments", desc: "Payment methods can change by country without changing the trade flow." },
   { icon: Package, title: "Market categories", desc: "Produce, livestock, tobacco, inputs and services can be tuned by market." },
   { icon: RouteIcon, title: "Transport zones", desc: "Local routes work now, with cross-border corridors ready later." },
@@ -171,10 +163,35 @@ const MARKETS = [
   { name: "Kenya", status: "Coming soon" },
 ];
 
+const TOBACCO_FLOW = [
+  {
+    title: "Verified grower profiles",
+    desc: "Keep tobacco sellers connected to clear identity, operating area and compliance status.",
+  },
+  {
+    title: "Bale and lot listings",
+    desc: "List grade, quantity, moisture notes, location and availability before buyers engage.",
+  },
+  {
+    title: "Structured buyer offers",
+    desc: "Buyers can make trackable offers instead of scattered calls and informal promises.",
+  },
+  {
+    title: "Settlement visibility",
+    desc: "Orders, fees and payout status stay visible from trade agreement to admin disbursement.",
+  },
+];
+
+const TOBACCO_STATS = [
+  { label: "Trade lane", value: "Tobacco" },
+  { label: "Market", value: "Zimbabwe" },
+  { label: "Status", value: "Local preview" },
+];
+
 const AI_DEMOS = [
-  { q: "What's the tomato price in Harare today?", a: "Averaging $0.38/kg across 12 active listings. Cheapest is $0.30/kg — a farmer in Mazowe. Want me to contact them?" },
+  { q: "What's the tomato price in Harare today?", a: "Averaging $0.38/kg across 12 active listings. The cheapest is $0.30/kg from a farmer in Mazowe. Want me to contact them?" },
   { q: "My cattle have red eyes and won't eat", a: "Sounds like Pink Eye (IBK). Isolate the animal now and apply oxytetracycline eye ointment. If it's not improving in 3 days, call a vet." },
-  { q: "I need a truck, Mutare to Harare, 800kg maize", a: "Transport request posted. Drivers in your area will see it. Expect 2–4 quotes — usually within the hour." },
+  { q: "I need a truck, Mutare to Harare, 800kg maize", a: "Transport request posted. Drivers in your area will see it. Expect 2-4 quotes, usually within the hour." },
 ];
 
 // ─── Landing page ─────────────────────────────────────────────────────────────
@@ -199,14 +216,15 @@ function LandingPage() {
   ];
 
   return (
-    <div className="premium-shell cinematic-preview relative min-h-screen overflow-hidden ambient-glow">
-      <FieldMapBackground />
-      <EmergentCinematicLayer />
+    <div className="relative min-h-screen">
+      <CinematicBackground />
+      <ScrollProgressBar />
+      <div className="relative" style={{ zIndex: 1 }}>
 
       {/* ── Nav ─────────────────────────────────────────────────────────── */}
       <header className="sticky top-0 z-40 border-b border-white/5 bg-background/80 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 lg:px-6">
-          <Link to="/"><Wordmark size={32} /></Link>
+        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 lg:px-6">
+          <Link to="/"><Wordmark size={32} animated /></Link>
           <nav className="hidden items-center gap-6 md:flex">
             <Link to="/marketplace" className="text-sm text-muted-foreground transition-colors hover:text-foreground">Marketplace</Link>
             <Link to="/shops" className="text-sm text-muted-foreground transition-colors hover:text-foreground">Shops</Link>
@@ -222,69 +240,143 @@ function LandingPage() {
       </header>
 
       {/* ── Hero ────────────────────────────────────────────────────────── */}
-      <section className="relative mx-auto max-w-7xl px-4 pb-24 pt-16 lg:px-6 lg:pt-24">
-        <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="max-w-2xl">
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-secondary/30 bg-secondary/10 px-3.5 py-1.5 text-xs text-secondary">
-            <span className="relative flex h-1.5 w-1.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-secondary opacity-75" />
-              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-secondary" />
-            </span>
-            Agricultural trade infrastructure for local markets
-          </div>
-          <h1 className="text-balance font-display text-5xl leading-[1.02] tracking-tight md:text-7xl">
-            Trade locally.
-            <br />
-            <span className="text-secondary">Grow regionally.</span>
-          </h1>
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-foreground/70 md:text-lg">
-            Harvest Hub connects farmers, buyers, transporters and agri-services in local markets, starting with Zimbabwe. Post harvests, list tobacco, find verified supply, arrange logistics, compare regional market prices and prepare for wider trade.
-          </p>
-          <div className="mt-5 flex flex-wrap gap-2">
-            {POSITIONING_PROOF.map((item) => (
-              <span
-                key={item}
-                className="rounded-full border border-white/10 bg-white/[0.045] px-3 py-1 text-xs text-foreground/75"
-              >
-                {item}
+      <section className="relative mx-auto max-w-7xl px-4 pb-20 pt-20 lg:px-6 lg:pt-28">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            className="max-w-xl"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.1, duration: 0.5 }}
+              className="mb-5 inline-flex items-center gap-2 rounded-full border border-secondary/30 bg-secondary/10 px-3.5 py-1.5 text-xs text-secondary backdrop-blur"
+            >
+              <span className="relative flex h-1.5 w-1.5">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-secondary opacity-75" />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-secondary" />
               </span>
-            ))}
-          </div>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link to="/signup" className="inline-flex items-center gap-2 rounded-xl bg-secondary px-5 py-3 text-sm font-semibold text-primary shadow-md transition hover:bg-secondary/90">
-              Create Free Account <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link to="/marketplace" className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-5 py-3 text-sm font-medium text-foreground transition hover:bg-white/[0.07]">
-              <Store className="h-4 w-4" /> Browse Marketplace
-            </Link>
-          </div>
-          <div className="mt-8 grid gap-3 sm:grid-cols-3">
-            {MARKET_PREVIEWS.map((listing) => (
-              <div key={listing.title} className="premium-card p-4">
-                <div className="mb-3 text-[10px] uppercase tracking-[0.18em] text-secondary/75">
-                  Live example
-                </div>
-                <h3 className="font-display text-base leading-tight">{listing.title}</h3>
-                <div className="mt-3 space-y-1 text-xs text-muted-foreground">
-                  <div>{listing.location}</div>
-                  <div>{listing.quantity}</div>
-                </div>
-                <div className="mt-3 inline-flex rounded-full border border-secondary/20 bg-secondary/10 px-2.5 py-1 text-[10px] text-secondary">
-                  {listing.status}
-                </div>
-              </div>
-            ))}
-          </div>
-        </motion.div>
+              Agricultural trade infrastructure for local markets
+            </motion.div>
 
-        {/* Live stats */}
-        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }} className="mt-6 grid grid-cols-3 gap-3 sm:max-w-xl">
-          {STATS.map(({ label, value: v }) => (
-            <div key={label} className="premium-card rounded-2xl p-4 text-center">
-              <div className="font-display text-2xl text-secondary sm:text-3xl">{v}</div>
-              <div className="mt-1 text-xs text-muted-foreground">{label}</div>
-            </div>
-          ))}
-        </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: 12, rotateX: -18 }}
+              animate={{ opacity: 1, y: 0, rotateX: 0 }}
+              transition={{ delay: 0.18, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+              className="mb-6 inline-flex rounded-full border border-white/10 bg-white/[0.045] px-4 py-3 shadow-[0_22px_70px_rgba(0,0,0,0.28)] backdrop-blur"
+              style={{ transformPerspective: 900 }}
+            >
+              <Wordmark size={58} animated showTagline />
+            </motion.div>
+
+            <h1 className="font-display text-5xl leading-[1.05] tracking-tight md:text-7xl">
+              {"Trade locally.".split(" ").map((word, i) => (
+                <motion.span
+                  key={i}
+                  initial={{ opacity: 0, y: 30, rotateX: -40 }}
+                  animate={{ opacity: 1, y: 0, rotateX: 0 }}
+                  transition={{ delay: 0.2 + i * 0.1, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+                  style={{ display: "inline-block", transformPerspective: 800 }}
+                  className="mr-3"
+                >
+                  {word}
+                </motion.span>
+              ))}
+              <br />
+              {"Grow regionally.".split(" ").map((word, i) => (
+                <motion.span
+                  key={i}
+                  initial={{ opacity: 0, y: 30, rotateX: -40 }}
+                  animate={{ opacity: 1, y: 0, rotateX: 0 }}
+                  transition={{ delay: 0.45 + i * 0.1, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+                  style={{ display: "inline-block", transformPerspective: 800 }}
+                  className="mr-3 text-secondary"
+                >
+                  {word}
+                </motion.span>
+              ))}
+            </h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.75, duration: 0.6 }}
+              className="mt-6 max-w-xl text-base leading-relaxed text-foreground/70 md:text-lg"
+            >
+              Harvest Hub connects farmers, buyers, transporters and agri-services in local markets, starting with Zimbabwe. Post harvests, find verified supply, arrange logistics, compare regional market prices and prepare for wider trade.
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.82, duration: 0.55 }}
+              className="mt-5 flex flex-wrap gap-2"
+            >
+              {POSITIONING_PROOF.map((item) => (
+                <span
+                  key={item}
+                  className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs text-foreground/72 backdrop-blur"
+                >
+                  {item}
+                </span>
+              ))}
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.9, duration: 0.6 }}
+              className="mt-8 flex flex-wrap gap-3"
+            >
+              <Link
+                to="/signup"
+                data-testid="hero-cta-signup"
+                className="btn-glow inline-flex items-center gap-2 rounded-xl bg-secondary px-5 py-3 text-sm font-semibold text-primary shadow-md transition hover:bg-secondary/90"
+              >
+                Create Free Account <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link
+                to="/marketplace"
+                data-testid="hero-cta-marketplace"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-5 py-3 text-sm font-medium text-foreground backdrop-blur transition hover:bg-white/[0.07]"
+              >
+                <Store className="h-4 w-4" /> Browse Marketplace
+              </Link>
+            </motion.div>
+
+            {/* Live stats */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 1.05 }}
+              className="mt-14 grid grid-cols-3 gap-3 sm:max-w-md"
+            >
+              {STATS.map(({ label, value: v }, i) => (
+                <Tilt3DCard
+                  key={label}
+                  intensity={6}
+                  className="glass rounded-2xl p-4 text-center"
+                >
+                  <div className="font-display text-2xl text-secondary sm:text-3xl">
+                    {typeof v === "string" && /^\d/.test(v) && !v.includes("$") ? (
+                      <AnimatedCounter to={Number(v.replace(/,/g, ""))} duration={1.4 + i * 0.2} />
+                    ) : (
+                      v
+                    )}
+                  </div>
+                  <div className="mt-1 text-xs text-muted-foreground">{label}</div>
+                </Tilt3DCard>
+              ))}
+            </motion.div>
+          </motion.div>
+
+          {/* Right — cinematic 3D mockup */}
+          <div className="relative hidden lg:block">
+            <CinematicHeroMockup />
+          </div>
+        </div>
       </section>
 
       {/* ── For Farmers / For Buyers ─────────────────────────────────────── */}
@@ -296,13 +388,13 @@ function LandingPage() {
           </div>
           <h2 className="font-display text-3xl md:text-4xl">Pick your side</h2>
           <p className="mx-auto mt-3 max-w-lg text-sm text-muted-foreground">
-            Farmer or buyer — same platform, different flow. Both take about three steps.
+            Farmer or buyer, same platform, different flow. Both take about three steps.
           </p>
         </motion.div>
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           {/* Farmer card */}
-          <motion.div initial={{ opacity: 0, x: -16 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="premium-section p-6 lg:p-8">
+          <motion.div initial={{ opacity: 0, x: -16 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="glass rounded-3xl p-6 lg:p-8">
             <div className="mb-6 flex items-center gap-3">
               <div className="grid h-10 w-10 place-items-center rounded-xl bg-secondary/15">
                 <Wheat className="h-5 w-5 text-secondary" />
@@ -331,7 +423,7 @@ function LandingPage() {
           </motion.div>
 
           {/* Buyer card */}
-          <motion.div initial={{ opacity: 0, x: 16 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="premium-section p-6 lg:p-8">
+          <motion.div initial={{ opacity: 0, x: 16 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="glass rounded-3xl p-6 lg:p-8">
             <div className="mb-6 flex items-center gap-3">
               <div className="grid h-10 w-10 place-items-center rounded-xl bg-secondary/15">
                 <ShoppingBag className="h-5 w-5 text-secondary" />
@@ -363,7 +455,7 @@ function LandingPage() {
 
       {/* ── Harvest AI spotlight ──────────────────────────────────────────── */}
       <section className="mx-auto max-w-7xl px-4 pb-24 lg:px-6">
-        <div className="premium-section overflow-hidden">
+        <RevealOnScroll className="glass overflow-hidden rounded-3xl">
           <div className="grid grid-cols-1 lg:grid-cols-2">
             {/* Left — description */}
             <div className="p-8 lg:p-12">
@@ -375,7 +467,7 @@ function LandingPage() {
               </div>
               <h2 className="font-display text-3xl md:text-4xl">Ask it anything.</h2>
               <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-                Harvest AI speaks Shona, Ndebele and English. It doesn't guess — it pulls live data from the marketplace, weather APIs and real listings to give you an actual answer.
+                Harvest AI speaks Shona, Ndebele and English. It pulls live data from the marketplace, weather APIs and real listings to give you an actual answer.
               </p>
               <ul className="mt-6 space-y-3">
                 {[
@@ -383,7 +475,7 @@ function LandingPage() {
                   "Crop and livestock disease identification",
                   "Weather at your location before you plant or ship",
                   "Place an order or book transport, all by chat",
-                  "On WhatsApp — no app download required",
+                  "On WhatsApp. No app download required",
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-2 text-sm text-foreground/80">
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-secondary" />{item}
@@ -436,7 +528,7 @@ function LandingPage() {
               </div>
             </div>
           </div>
-        </div>
+        </RevealOnScroll>
       </section>
 
       {/* ── Features grid ────────────────────────────────────────────────── */}
@@ -447,98 +539,200 @@ function LandingPage() {
             <span className="text-[11px] uppercase tracking-[0.22em] text-secondary/80">What's included</span>
           </div>
           <h2 className="font-display text-3xl md:text-4xl">One platform. The whole chain.</h2>
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+            Local trade, verified farmers and buyers, transport and logistics, market intelligence, input suppliers, and cross-border readiness in one operating system.
+          </p>
         </motion.div>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map(({ icon: Icon, title, desc }, i) => (
-            <motion.div key={title} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: i * 0.07 }} className="premium-card p-5">
-              <div className="mb-3 grid h-10 w-10 place-items-center rounded-xl bg-secondary/10">
-                <Icon className="h-5 w-5 text-secondary" />
-              </div>
-              <h3 className="font-display text-lg">{title}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{desc}</p>
+            <motion.div
+              key={title}
+              initial={{ opacity: 0, y: 24, rotateX: -10 }}
+              whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.6, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
+              style={{ transformPerspective: 1000 }}
+            >
+              <Tilt3DCard intensity={10} className="glass h-full rounded-2xl p-5">
+                <div className="mb-3 grid h-10 w-10 place-items-center rounded-xl bg-secondary/10">
+                  <Icon className="h-5 w-5 text-secondary" />
+                </div>
+                <h3 className="font-display text-lg">{title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{desc}</p>
+              </Tilt3DCard>
             </motion.div>
           ))}
         </div>
       </section>
 
-      {/* ── Local market infrastructure ─────────────────────────────────── */}
+      {/* ── Tobacco trade lane ───────────────────────────────────────────── */}
       <section className="mx-auto max-w-7xl px-4 pb-24 lg:px-6">
-        <div className="premium-section p-6 lg:p-8">
-          <div className="grid gap-8 lg:grid-cols-[0.78fr_1.22fr]">
-            <motion.div
-              initial={{ opacity: 0, x: -12 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-            >
+        <RevealOnScroll className="glass overflow-hidden rounded-3xl border border-secondary/10">
+          <div className="grid gap-0 lg:grid-cols-[1.05fr_0.95fr]">
+            <div className="relative overflow-hidden border-b border-white/5 p-8 lg:border-b-0 lg:border-r lg:p-10">
+              <motion.div
+                animate={{ y: [-8, 8, -8], rotate: [-1, 1, -1] }}
+                transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
+                className="pointer-events-none absolute right-8 top-8 hidden h-28 w-28 rounded-full border border-secondary/20 bg-secondary/10 blur-[1px] lg:block"
+              />
               <div className="mb-3 flex items-center gap-2">
-                <Globe2 className="h-5 w-5 text-secondary" />
+                <div className="grid h-10 w-10 place-items-center rounded-xl border border-secondary/20 bg-secondary/10">
+                  <Leaf className="h-5 w-5 text-secondary" />
+                </div>
                 <span className="text-[11px] uppercase tracking-[0.22em] text-secondary/80">
-                  Active market
+                  Tobacco trade lane
                 </span>
               </div>
-              <h2 className="text-balance font-display text-3xl md:text-4xl">
-                Starting in Zimbabwe. Built for markets that trade locally.
+              <h2 className="font-display text-3xl leading-tight md:text-5xl">
+                A clearer way to list, verify and trade tobacco.
               </h2>
-              <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground">
-                Harvest Hub stays grounded in the market it serves first, while the product structure is ready for regional expansion, export preparation and country-specific payments later.
+              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground md:text-base">
+                Tobacco needs more structure than a normal produce listing. Harvest Hub can support grower verification, bale-level details, buyer offers, movement records and payout visibility while keeping Zimbabwe as the first active market.
               </p>
-              <div className="mt-6 grid gap-2 sm:grid-cols-2">
+              <div className="mt-7 grid gap-3 sm:grid-cols-3">
+                {TOBACCO_STATS.map((stat) => (
+                  <Tilt3DCard
+                    key={stat.label}
+                    intensity={7}
+                    className="rounded-2xl border border-white/8 bg-white/[0.035] p-4"
+                  >
+                    <div className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+                      {stat.label}
+                    </div>
+                    <div className="mt-2 font-display text-xl text-secondary">{stat.value}</div>
+                  </Tilt3DCard>
+                ))}
+              </div>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link
+                  to="/tobacco"
+                  className="inline-flex items-center gap-2 rounded-xl bg-secondary px-5 py-3 text-sm font-semibold text-primary shadow-md transition hover:bg-secondary/90"
+                >
+                  View Tobacco Market <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link
+                  to="/signup"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-5 py-3 text-sm font-medium text-foreground backdrop-blur transition hover:bg-white/[0.07]"
+                >
+                  Register as a trader
+                </Link>
+              </div>
+            </div>
+
+            <div className="p-8 lg:p-10">
+              <div className="mb-6">
+                <div className="mb-2 flex items-center gap-2">
+                  <span className="h-2 w-2 rounded-full bg-secondary" />
+                  <span className="text-[11px] uppercase tracking-[0.22em] text-secondary/80">
+                    What the lane handles
+                  </span>
+                </div>
+                <h3 className="font-display text-2xl">Built for serious trades, not loose posts.</h3>
+              </div>
+              <div className="space-y-3">
+                {TOBACCO_FLOW.map((item, i) => (
+                  <motion.div
+                    key={item.title}
+                    initial={{ opacity: 0, x: 16 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.45, delay: i * 0.08 }}
+                    className="rounded-2xl border border-white/8 bg-white/[0.03] p-4"
+                  >
+                    <div className="flex items-start gap-3">
+                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-secondary/25 bg-secondary/10 text-xs font-semibold text-secondary">
+                        {i + 1}
+                      </div>
+                      <div>
+                        <div className="font-semibold text-foreground">{item.title}</div>
+                        <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                          {item.desc}
+                        </p>
+                      </div>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </RevealOnScroll>
+      </section>
+
+      {/* ── Market selector and localisation ─────────────────────────────── */}
+      <section className="mx-auto max-w-7xl px-4 pb-24 lg:px-6">
+        <RevealOnScroll className="glass overflow-hidden rounded-3xl">
+          <div className="grid gap-0 lg:grid-cols-[0.85fr_1.15fr]">
+            <div className="border-b border-white/5 p-8 lg:border-b-0 lg:border-r lg:p-10">
+              <div className="mb-3 flex items-center gap-2">
+                <Globe2 className="h-5 w-5 text-secondary" />
+                <span className="text-[11px] uppercase tracking-[0.22em] text-secondary/80">Market selector</span>
+              </div>
+              <h2 className="font-display text-3xl md:text-4xl">Active market: Zimbabwe</h2>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                Zimbabwe stays the first active market. The platform is being structured so the same trade flow can expand into nearby markets without losing local rules, payments, routes or languages.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-2">
                 {MARKETS.map((market) => (
                   <div
                     key={market.name}
-                    className={`rounded-2xl border px-4 py-3 ${
+                    className={`rounded-xl border px-3 py-2 ${
                       market.status === "Active market"
-                        ? "border-secondary/35 bg-secondary/10"
-                        : "border-white/8 bg-white/[0.025]"
+                        ? "border-secondary/40 bg-secondary/10 text-secondary"
+                        : "border-white/8 bg-white/[0.035] text-muted-foreground"
                     }`}
                   >
                     <div className="text-sm font-semibold">{market.name}</div>
-                    <div className="mt-1 text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
-                      {market.status}
-                    </div>
+                    <div className="text-[10px] uppercase tracking-wider">{market.status}</div>
                   </div>
                 ))}
               </div>
-            </motion.div>
-
-            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-              {LOCAL_MARKET_FIELDS.map(({ icon: Icon, title, desc }, i) => (
-                <motion.div
-                  key={title}
-                  initial={{ opacity: 0, y: 10 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.35, delay: i * 0.04 }}
-                  className="premium-card p-4"
-                >
-                  <div className="mb-3 grid h-9 w-9 place-items-center rounded-xl bg-secondary/10 text-secondary">
-                    <Icon className="h-4 w-4" />
+            </div>
+            <div className="p-8 lg:p-10">
+              <div className="mb-6">
+                <div className="mb-2 flex items-center gap-2">
+                  <span className="h-2 w-2 rounded-full bg-secondary" />
+                  <span className="text-[11px] uppercase tracking-[0.22em] text-secondary/80">Location-aware by design</span>
+                </div>
+                <h3 className="font-display text-2xl">Built for local rules, not generic trade.</h3>
+              </div>
+              <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                {LOCAL_MARKET_FIELDS.map(({ icon: Icon, title, desc }) => (
+                  <div key={title} className="rounded-2xl border border-white/8 bg-white/[0.03] p-4">
+                    <Icon className="mb-3 h-4 w-4 text-secondary" />
+                    <div className="text-sm font-semibold text-foreground">{title}</div>
+                    <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{desc}</p>
                   </div>
-                  <h3 className="font-display text-base">{title}</h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
-                    {desc}
-                  </p>
-                </motion.div>
-              ))}
+                ))}
+              </div>
             </div>
           </div>
-        </div>
+        </RevealOnScroll>
       </section>
 
       {/* ── Why Harvest Hub ──────────────────────────────────────────────── */}
       <section className="mx-auto max-w-7xl px-4 pb-24 lg:px-6">
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
           {[
-            { icon: MapPin, value: "Zimbabwe", label: "Active market" },
-            { icon: ShieldCheck, value: "100%", label: "Verified sellers" },
-            { icon: Package, value: "Free", label: "To join & list" },
-            { icon: Bot, value: "24/7", label: "AI agent on WhatsApp" },
-          ].map(({ icon: Icon, value, label }, i) => (
-            <motion.div key={label} initial={{ opacity: 0, y: 8 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: i * 0.08 }} className="premium-card p-5 text-center">
-              <Icon className="mx-auto mb-2 h-5 w-5 text-secondary" />
-              <div className="font-display text-2xl text-foreground">{value}</div>
-              <div className="mt-1 text-xs text-muted-foreground">{label}</div>
+            { icon: MapPin, value: "10", label: "Provinces covered", count: 10, suffix: "" },
+            { icon: ShieldCheck, value: "100%", label: "Verified sellers", count: 100, suffix: "%" },
+            { icon: Package, value: "Free", label: "To join & list", count: 0, suffix: "" },
+            { icon: Bot, value: "24/7", label: "AI agent on WhatsApp", count: 0, suffix: "" },
+          ].map(({ icon: Icon, value, label, count, suffix }, i) => (
+            <motion.div
+              key={label}
+              initial={{ opacity: 0, y: 18, rotateX: -12 }}
+              whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.6, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
+              style={{ transformPerspective: 1000 }}
+            >
+              <Tilt3DCard intensity={8} className="glass rounded-2xl p-5 text-center">
+                <Icon className="mx-auto mb-2 h-5 w-5 text-secondary" />
+                <div className="font-display text-2xl text-foreground">
+                  {count > 0 ? <AnimatedCounter to={count} suffix={suffix} duration={1.4 + i * 0.15} /> : value}
+                </div>
+                <div className="mt-1 text-xs text-muted-foreground">{label}</div>
+              </Tilt3DCard>
             </motion.div>
           ))}
         </div>
@@ -546,7 +740,7 @@ function LandingPage() {
 
       {/* ── Middleman math ───────────────────────────────────────────────── */}
       <section className="mx-auto max-w-7xl px-4 pb-24 lg:px-6">
-        <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="premium-section overflow-hidden border-secondary/10">
+        <RevealOnScroll className="glass overflow-hidden rounded-3xl border border-secondary/10">
           <div className="grid grid-cols-1 lg:grid-cols-2">
             {/* Left — the problem */}
             <div className="p-8 lg:p-10 border-b border-white/5 lg:border-b-0 lg:border-r">
@@ -560,7 +754,7 @@ function LandingPage() {
                   <span className="text-foreground">$100</span>
                 </div>
                 <div className="flex justify-between items-center py-2 border-b border-white/5 text-sm">
-                  <span className="text-foreground/70">Broker takes 30–40%</span>
+                  <span className="text-foreground/70">Broker takes 30 to 40%</span>
                   <span className="text-red-400 font-semibold">− $35</span>
                 </div>
                 <div className="flex justify-between items-center py-2 border-b border-white/5 text-sm">
@@ -603,7 +797,7 @@ function LandingPage() {
               </div>
             </div>
           </div>
-        </motion.div>
+        </RevealOnScroll>
       </section>
 
       {/* ── Testimonials ─────────────────────────────────────────────────── */}
@@ -615,54 +809,52 @@ function LandingPage() {
           </div>
           <h2 className="font-display text-3xl md:text-4xl">Real farmers. Real results.</h2>
         </motion.div>
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-          {TESTIMONIALS.map(({ name, role, quote, initials }, i) => (
-            <motion.div
-              key={name}
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: i * 0.1 }}
-              className="premium-card flex flex-col gap-4 p-6"
-            >
-              <Quote className="h-5 w-5 text-secondary/40" />
-              <p className="text-sm leading-relaxed text-foreground/80 flex-1">"{quote}"</p>
-              <div className="flex items-center gap-3 pt-2 border-t border-white/5">
-                <div className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-secondary/20 text-xs font-bold text-secondary">
-                  {initials}
-                </div>
-                <div>
-                  <div className="text-sm font-semibold">{name}</div>
-                  <div className="text-xs text-muted-foreground">{role}</div>
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
+        <RevealOnScroll>
+          <TestimonialCarousel testimonials={TESTIMONIALS} />
+        </RevealOnScroll>
+      </section>
+
+      {/* ── Active market heatmap ────────────────────────────────────────── */}
+      <section className="mx-auto max-w-7xl px-4 pb-24 lg:px-6">
+        <RevealOnScroll>
+          <ZimbabweHeatmap />
+        </RevealOnScroll>
       </section>
 
       {/* ── Payment trust strip ──────────────────────────────────────────── */}
       <section className="mx-auto max-w-7xl px-4 pb-24 lg:px-6">
-        <motion.div initial={{ opacity: 0, y: 8 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4 }} className="premium-section px-6 py-5">
-          <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-8 justify-between">
-            <div className="flex items-center gap-2 shrink-0">
-              <Wallet className="h-4 w-4 text-secondary" />
-              <span className="text-sm font-semibold">Payments accepted:</span>
+        <motion.div initial={{ opacity: 0, y: 8 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4 }} className="glass rounded-2xl px-5 py-5 sm:px-6">
+          <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex max-w-sm items-start gap-3">
+              <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-secondary/20 bg-secondary/10">
+                <Wallet className="h-4 w-4 text-secondary" />
+              </div>
+              <div>
+                <div className="text-sm font-semibold text-foreground">Payments supported</div>
+                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                  Secure checkout with clear records from order to seller settlement.
+                </p>
+              </div>
             </div>
-            <div className="flex flex-wrap items-center gap-4 justify-center sm:justify-start">
+            <div className="flex flex-wrap items-center gap-2.5 lg:justify-center">
               {PAYMENT_METHODS.map(({ label, icon: Icon, desc }) => (
-                <div key={label} className="flex items-center gap-2 rounded-lg border border-white/5 bg-white/[0.03] px-3 py-2">
-                  <Icon className="h-4 w-4 text-secondary" />
+                <div key={label} className="flex min-w-[132px] items-center gap-2.5 rounded-xl border border-white/8 bg-white/[0.035] px-3 py-2.5">
+                  <div className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-white/[0.04] text-secondary">
+                    <Icon className="h-4 w-4" />
+                  </div>
                   <div>
-                    <div className="text-xs font-semibold">{label}</div>
+                    <div className="text-xs font-semibold text-foreground">{label}</div>
                     <div className="text-[10px] text-muted-foreground">{desc}</div>
                   </div>
                 </div>
               ))}
             </div>
-            <div className="flex items-center gap-1.5 shrink-0">
-              <ShieldCheck className="h-3.5 w-3.5 text-secondary" />
-              <span className="text-xs text-muted-foreground">Powered by <span className="text-foreground">ClicknPay</span></span>
+            <div className="flex shrink-0 items-center gap-2 rounded-xl border border-secondary/15 bg-secondary/10 px-3.5 py-3">
+              <BadgeCheck className="h-4 w-4 text-secondary" />
+              <div>
+                <div className="text-xs font-semibold text-foreground">Powered by ClicknPay</div>
+                <div className="text-[10px] text-muted-foreground">Transparent transaction tracking</div>
+              </div>
             </div>
           </div>
         </motion.div>
@@ -670,7 +862,7 @@ function LandingPage() {
 
       {/* ── Shops showcase ───────────────────────────────────────────────── */}
       <section className="mx-auto max-w-7xl px-4 pb-24 lg:px-6">
-        <div className="premium-section overflow-hidden">
+        <RevealOnScroll className="glass overflow-hidden rounded-3xl">
           <div className="grid gap-0 md:grid-cols-2">
             {/* Left — copy */}
             <div className="flex flex-col justify-center p-8 sm:p-10">
@@ -679,10 +871,10 @@ function LandingPage() {
                   <Store className="h-5 w-5 text-secondary" />
                   <span className="text-[11px] uppercase tracking-[0.22em] text-secondary/80">Agri-Shops</span>
                 </div>
-              <h2 className="font-display text-3xl md:text-4xl">Everything your farm needs, in one place.</h2>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                Browse agro-vets, feed suppliers, irrigation equipment, fertilisers and more, all verified and rated. Or open your own shop and reach buyers across your region.
-              </p>
+                <h2 className="font-display text-3xl md:text-4xl">Everything your farm needs, in one place.</h2>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  Browse agro-vets, feed suppliers, irrigation equipment, fertilizers and more. Every shop is verified and rated. Or open your own shop and reach buyers across your region.
+                </p>
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Link to="/shops" className="inline-flex items-center gap-2 rounded-xl bg-secondary px-5 py-2.5 text-sm font-semibold text-primary transition hover:bg-secondary/90">
                     Browse Shops <ArrowRight className="h-4 w-4" />
@@ -696,16 +888,14 @@ function LandingPage() {
             {/* Right — category pills */}
             <div className="flex flex-col justify-center gap-3 border-t border-white/5 p-8 md:border-l md:border-t-0 sm:p-10">
               {[
-                { icon: ShieldCheck, label: "Agro-Vets", sub: "Vaccines, dewormers, antibiotics" },
-                { icon: Wheat, label: "Feed Suppliers", sub: "Broiler, layer, dairy and pig feed" },
-                { icon: Package, label: "Fertilisers & Chemicals", sub: "NPK, herbicides, fungicides" },
-                { icon: Truck, label: "Irrigation Equipment", sub: "Drip kits, pumps, poly pipe" },
-                { icon: Store, label: "Farming Tools", sub: "Hoes, sprayers, hand tools" },
-              ].map(({ icon: Icon, label, sub }) => (
+                { icon: "🐄", label: "Agro-Vets", sub: "Vaccines, dewormers, antibiotics" },
+                { icon: "🌾", label: "Feed Suppliers", sub: "Broiler, layer, dairy & pig feed" },
+                { icon: "🧪", label: "Fertilizers & Chemicals", sub: "NPK, herbicides, fungicides" },
+                { icon: "💧", label: "Irrigation Equipment", sub: "Drip kits, pumps, poly pipe" },
+                { icon: "🛠️", label: "Farming Tools", sub: "Hoes, sprayers, hand tools" },
+              ].map(({ icon, label, sub }) => (
                 <motion.div key={label} initial={{ opacity: 0, x: 12 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.35 }} className="flex items-center gap-3 rounded-xl bg-white/[0.03] px-4 py-3 hover:bg-white/[0.06] transition">
-                  <div className="grid h-9 w-9 place-items-center rounded-xl bg-secondary/10 text-secondary">
-                    <Icon className="h-4 w-4" />
-                  </div>
+                  <span className="text-xl">{icon}</span>
                   <div>
                     <div className="text-sm font-medium">{label}</div>
                     <div className="text-xs text-muted-foreground">{sub}</div>
@@ -714,12 +904,29 @@ function LandingPage() {
               ))}
             </div>
           </div>
-        </div>
+        </RevealOnScroll>
       </section>
 
       {/* ── Final CTA ────────────────────────────────────────────────────── */}
       <section className="mx-auto max-w-7xl px-4 pb-24 lg:px-6">
-        <motion.div initial={{ opacity: 0, scale: 0.98 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="premium-section overflow-hidden p-8 text-center sm:p-12">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.92, rotateX: -8 }}
+          whileInView={{ opacity: 1, scale: 1, rotateX: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+          style={{ transformPerspective: 1400 }}
+          className="glass overflow-hidden rounded-3xl p-8 text-center sm:p-12 relative"
+        >
+          {/* cinematic glow */}
+          <motion.div
+            animate={{ rotateZ: [0, 360] }}
+            transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
+            className="pointer-events-none absolute -inset-32 -z-10 opacity-30 blur-3xl"
+            style={{
+              background:
+                "conic-gradient(from 0deg, rgba(201,168,76,0.5), transparent 30%, rgba(232,160,32,0.4) 60%, transparent 90%)",
+            }}
+          />
           <div className="mb-2 flex items-center justify-center gap-2">
             <Package className="h-4 w-4 text-secondary" />
             <span className="text-xs uppercase tracking-widest text-secondary/80">Free to join</span>
@@ -729,10 +936,10 @@ function LandingPage() {
             No subscription. No listing fee. Create an account, post your first listing and see who shows up.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <Link to="/signup" className="inline-flex items-center gap-2 rounded-xl bg-secondary px-6 py-3 text-sm font-semibold text-primary transition hover:bg-secondary/90">
+            <Link to="/signup" data-testid="final-cta-signup" className="btn-glow inline-flex items-center gap-2 rounded-xl bg-secondary px-6 py-3 text-sm font-semibold text-primary transition hover:bg-secondary/90">
               Create Free Account <ArrowRight className="h-4 w-4" />
             </Link>
-            <Link to="/marketplace" className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-6 py-3 text-sm font-medium text-foreground transition hover:bg-white/[0.07]">
+            <Link to="/marketplace" data-testid="final-cta-marketplace" className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-6 py-3 text-sm font-medium text-foreground transition hover:bg-white/[0.07]">
               <Store className="h-4 w-4" /> Browse First
             </Link>
           </div>
@@ -743,7 +950,7 @@ function LandingPage() {
       <footer className="border-t border-white/5 py-8">
         <div className="mx-auto flex max-w-7xl flex-col items-center gap-3 px-4 text-center text-xs text-muted-foreground sm:flex-row sm:justify-between lg:px-6">
           <Wordmark size={22} />
-          <span>© {new Date().getFullYear()} Harvest Hub · Connecting local agricultural markets, starting with Zimbabwe</span>
+          <span>© {new Date().getFullYear()} Harvest Hub. Connecting local agricultural markets, starting with Zimbabwe.</span>
           <div className="flex items-center gap-4">
             <Link to="/marketplace" className="transition-colors hover:text-foreground">Marketplace</Link>
             <Link to="/shops" className="transition-colors hover:text-foreground">Shops</Link>
@@ -753,6 +960,8 @@ function LandingPage() {
           </div>
         </div>
       </footer>
+      </div>
+      <GuestAiChat />
     </div>
   );
 }

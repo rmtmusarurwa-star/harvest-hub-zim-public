@@ -137,6 +137,7 @@ const PORTAL_NAV: NavDef[] = [
   { to: "/dashboard/tobacco/create-listing", label: "Create Listing", icon: PackagePlus, show: canSell },
   { to: "/dashboard/tobacco/offers", label: "Offers", icon: Handshake, show: (r) => canSell(r) || canBuy(r) },
   { to: "/dashboard/tobacco/trades", label: "Trades", icon: Truck, show: () => true },
+  { to: "/tobacco/requirements", label: "Requirements", icon: FileCheck2, show: () => true },
 ];
 
 // ---------- onboarding (also serves users who signed up before tobacco existed) ----------

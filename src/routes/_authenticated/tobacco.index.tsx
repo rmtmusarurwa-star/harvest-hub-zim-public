@@ -17,8 +17,10 @@ import {
   inputSm,
 } from "@/components/tobacco/TobaccoShell";
 import {
+  TOBACCO_MARKETS,
   TOBACCO_TYPES,
   ZW_PROVINCES,
+  useTobaccoBidStats,
   tdb,
   type TobaccoListing,
 } from "@/lib/tobacco";
@@ -32,6 +34,7 @@ type ImageRow = { listing_id: string; storage_path: string; sort: number };
 
 function TobaccoMarket() {
   const { session } = useAuth();
+  const [market, setMarket] = useState<string>("all");
   const [filters, setFilters] = useState({
     type: "",
     province: "",
@@ -87,7 +90,10 @@ function TobaccoMarket() {
     return map;
   }, [images]);
 
+  const { data: bidStats } = useTobaccoBidStats();
+
   const filtered = listings.filter((l) => {
+    if (market !== "all" && (l.country ?? "ZW") !== market) return false;
     if (filters.type && l.tobacco_type !== filters.type) return false;
     if (filters.province && l.province !== filters.province) return false;
     if (filters.season && !l.crop_season.includes(filters.season)) return false;
@@ -121,6 +127,49 @@ function TobaccoMarket() {
             and complete tobacco buyer verification to make offers.
           </p>
         )}
+      </div>
+
+      {/* Market selector */}
+      <div className="mb-4 flex flex-wrap items-center gap-1.5">
+        <button
+          type="button"
+          onClick={() => setMarket("all")}
+          className={cn(
+            "rounded-xl border px-3 py-2 text-xs font-medium transition",
+            market === "all"
+              ? "border-secondary/60 bg-secondary/15 text-secondary"
+              : "border-white/10 bg-white/[0.03] text-muted-foreground hover:border-white/20",
+          )}
+        >
+          All markets
+        </button>
+        {TOBACCO_MARKETS.map((m) => {
+          const count = listings.filter((l) => (l.country ?? "ZW") === m.code).length;
+          return (
+            <button
+              key={m.code}
+              type="button"
+              onClick={() => setMarket(m.code)}
+              className={cn(
+                "inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-medium transition",
+                market === m.code
+                  ? "border-secondary/60 bg-secondary/15 text-secondary"
+                  : "border-white/10 bg-white/[0.03] text-muted-foreground hover:border-white/20",
+              )}
+            >
+              {m.name}
+              <span className="rounded-full bg-white/[0.07] px-1.5 py-0.5 text-[9px] text-muted-foreground">
+                {count}
+              </span>
+            </button>
+          );
+        })}
+        <Link
+          to="/tobacco/requirements"
+          className="ml-auto text-xs text-secondary hover:underline"
+        >
+          Documents needed per region →
+        </Link>
       </div>
 
       {/* Filters */}
@@ -205,7 +254,8 @@ function TobaccoMarket() {
                 <div className="truncate text-sm font-semibold text-foreground">{l.title}</div>
                 <div className="mt-1 flex items-center gap-1 text-[11px] text-muted-foreground">
                   <MapPin className="h-3 w-3" />
-                  {l.province}{l.district ? ` · ${l.district}` : ""} · {l.crop_season}
+                  {TOBACCO_MARKETS.find((m) => m.code === (l.country ?? "ZW"))?.name ?? l.country}
+                  {" · "}{l.province}{l.district ? ` · ${l.district}` : ""} · {l.crop_season}
                 </div>
                 <div className="mt-2 flex items-center justify-between">
                   <div className="font-display text-lg text-secondary">
@@ -221,6 +271,12 @@ function TobaccoMarket() {
                   {l.estimated_grade && ` · Est. grade ${l.estimated_grade}`}
                   {" · "}Listed {new Date(l.created_at).toLocaleDateString()}
                 </div>
+                {bidStats?.get(l.id) && (
+                  <div className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-secondary/25 bg-secondary/[0.08] px-2.5 py-1 text-[11px] font-medium text-secondary">
+                    {bidStats.get(l.id)!.open_bids} open bid{bidStats.get(l.id)!.open_bids === 1 ? "" : "s"}
+                    {" · "}top {fmtMoney(bidStats.get(l.id)!.top_price, l.currency)}/kg
+                  </div>
+                )}
               </div>
             </Link>
           ))}

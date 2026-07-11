@@ -111,6 +111,7 @@ export type TobaccoProfile = {
   verification_status: TobaccoVerificationStatus;
   suspension_reason: string;
   profile_completion: number;
+  country?: string;
   created_at: string;
   updated_at: string;
 };
@@ -124,7 +125,19 @@ export type TobaccoDocumentRequirement = {
   required: boolean;
   active: boolean;
   sort: number;
+  country?: string;
 };
+
+/** Markets shown in the requirements guide. Zimbabwe is the active market. */
+export const TOBACCO_MARKETS: { code: string; name: string; active: boolean }[] = [
+  { code: "ZW", name: "Zimbabwe", active: true },
+  { code: "ZM", name: "Zambia", active: false },
+  { code: "MW", name: "Malawi", active: false },
+  { code: "ZA", name: "South Africa", active: false },
+  { code: "BW", name: "Botswana", active: false },
+  { code: "MZ", name: "Mozambique", active: false },
+  { code: "KE", name: "Kenya", active: false },
+];
 
 export type TobaccoDocument = {
   id: string;
@@ -175,8 +188,15 @@ export type TobaccoListing = {
   traceability: string;
   status: TobaccoListingStatus;
   admin_feedback: string;
+  country?: string;
   created_at: string;
   updated_at: string;
+};
+
+export type TobaccoBidStats = {
+  listing_id: string;
+  open_bids: number;
+  top_price: number;
 };
 
 export type TobaccoOffer = {
@@ -386,16 +406,48 @@ export function useTobaccoProfile() {
   });
 }
 
-export function useTobaccoRequirements(role?: TobaccoRole | null) {
+export function useTobaccoRequirements(role?: TobaccoRole | null, country = "ZW") {
   return useQuery({
-    queryKey: ["tobacco-requirements", role],
+    queryKey: ["tobacco-requirements", role, country],
     enabled: !!role,
     queryFn: async () => {
       const { data, error } = await tdb
         .from("tobacco_document_requirements")
         .select("*")
         .eq("active", true)
+        .eq("country", country)
         .contains("applies_to", [role])
+        .order("sort");
+      if (error) throw error;
+      return (data ?? []) as TobaccoDocumentRequirement[];
+    },
+  });
+}
+
+/** Anonymous bid activity (count + top price) for live listings. */
+export function useTobaccoBidStats() {
+  return useQuery({
+    queryKey: ["tobacco-bid-stats"],
+    queryFn: async () => {
+      const { data, error } = await tdb.rpc("tobacco_bid_stats");
+      if (error) throw error;
+      const map = new Map<string, TobaccoBidStats>();
+      for (const row of (data ?? []) as TobaccoBidStats[]) map.set(row.listing_id, row);
+      return map;
+    },
+  });
+}
+
+/** Every active requirement across every region, for the requirements guide. */
+export function useAllTobaccoRequirements() {
+  return useQuery({
+    queryKey: ["tobacco-requirements-all"],
+    queryFn: async () => {
+      const { data, error } = await tdb
+        .from("tobacco_document_requirements")
+        .select("*")
+        .eq("active", true)
+        .order("country")
         .order("sort");
       if (error) throw error;
       return (data ?? []) as TobaccoDocumentRequirement[];

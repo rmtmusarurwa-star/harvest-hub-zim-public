@@ -80,7 +80,10 @@ function VerificationPage() {
   const { user } = useAuth();
   const qc = useQueryClient();
   const { data: profile } = useTobaccoProfile();
-  const { data: requirements = [] } = useTobaccoRequirements(profile?.tobacco_role);
+  const { data: requirements = [] } = useTobaccoRequirements(
+    profile?.tobacco_role,
+    profile?.country ?? "ZW",
+  );
   const { data: documents = [] } = useTobaccoDocuments();
   const [err, setErr] = useState<string | null>(null);
 
