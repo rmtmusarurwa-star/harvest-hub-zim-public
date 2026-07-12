@@ -19,6 +19,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth-context";
 import { CinematicBackground } from "@/components/landing/CinematicBackground";
 import { Wordmark } from "@/components/brand/Wordmark";
+import { OAuthButtons } from "@/components/auth/OAuthButtons";
 
 const schema = z.object({
   email: z.string().trim().email("Enter a valid email"),
@@ -208,6 +209,8 @@ function LoginPage() {
               )}
             </button>
           </form>
+
+          <OAuthButtons />
 
           <div className="mt-5 grid grid-cols-2 gap-2">
             <MiniTrust icon={ShieldCheck} label="Secure access" />

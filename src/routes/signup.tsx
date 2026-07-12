@@ -21,6 +21,7 @@ import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
 import { CinematicBackground } from "@/components/landing/CinematicBackground";
 import { Wordmark } from "@/components/brand/Wordmark";
+import { OAuthButtons } from "@/components/auth/OAuthButtons";
 import { useAuth, type AppRole } from "@/lib/auth-context";
 import { cn } from "@/lib/utils";
 import {
@@ -544,6 +545,12 @@ function SignupPage() {
                 No listing fee. By continuing you agree to Harvest Hub's terms and privacy policy.
               </motion.p>
             </form>
+
+            <OAuthButtons label="or sign up with" />
+            <p className="mt-3 text-center text-[10px] leading-relaxed text-muted-foreground">
+              Signing up with Google or Apple creates a Farmer account. You can add the
+              Tobacco Trader role and other details from your dashboard afterwards.
+            </p>
 
             <p className="mt-6 text-center text-sm text-muted-foreground">
               Already have an account?{" "}
